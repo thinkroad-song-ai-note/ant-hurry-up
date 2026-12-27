@@ -1,6 +1,6 @@
 {
   "background_color": "#241b5e",
-  "description": "Send colorful ants around the picture to carry away matching blocks in this 12-level puzzle game.",
+  "description": "Dismantle castles, ships, trains and more to reach the food inside in this 30-level ant puzzle game.",
   "display": "standalone",
   "icons": [
     {
@@ -23,10 +23,10 @@
     }
   ],
   "lang": "ko",
-  "name": "Ant Hurry Up!",
+  "name": "Hungry Ant",
   "orientation": "portrait",
   "scope": "./",
-  "short_name": "Ant Hurry Up!",
+  "short_name": "Hungry Ant",
   "start_url": "./index.html",
   "theme_color": "#241b5e"
 }

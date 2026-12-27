@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Ant Hurry Up!</title>
+<title>Hungry Ant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -66,19 +66,19 @@
   .overlay[hidden]{display:none}
   .panel{
     width:min(560px,100%);max-height:100%;overflow:auto;background:var(--panel);border-radius:24px;
-    padding:18px 20px 16px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.5);
+    padding:13px 18px 12px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.5);
   }
   .game-title{font-family:Jua,sans-serif;font-size:clamp(38px,9.5vw,66px);line-height:1;margin:2px 0 2px;letter-spacing:1px;white-space:nowrap}
   .game-title span{display:inline-block;text-shadow:0 3px 0 rgba(0,0,0,.16);animation:bob 1.6s ease-in-out infinite}
   .game-title span:nth-child(2n){animation-delay:.18s}.game-title span:nth-child(3n){animation-delay:.36s}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
   .tagline{font-weight:900;font-size:15px;margin:2px 0 8px}
-  .ant-trail{position:relative;height:44px;overflow:hidden;margin:2px 0 4px}
+  .ant-trail{position:relative;height:34px;overflow:hidden;margin:2px 0 4px}
   .ant-trail .trail-ant{position:absolute;bottom:2px;left:-60px;width:52px;animation:march 7s linear infinite}
   @keyframes march{from{left:-60px}to{left:calc(100% + 10px)}}
   .howto{
     text-align:left;background:var(--panel2);border:1px dashed var(--line);border-radius:16px;
-    padding:10px 14px;font-size:13.5px;line-height:1.55;font-weight:700;margin:8px 0 12px;
+    padding:8px 12px;font-size:13px;line-height:1.5;font-weight:700;margin:6px 0 9px;
   }
   .howto b{color:var(--accent)}
   .big-btn{
@@ -92,15 +92,15 @@
     background:var(--panel2);border:2px solid var(--line);
   }
   .btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-  .level-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:14px}
+  .level-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:9px}
   .level-grid button{
     border-radius:14px;padding:7px 2px 5px;color:#fff;font-family:Jua,sans-serif;font-size:19px;line-height:1.05;
-    box-shadow:0 4px 10px rgba(20,20,60,.25);min-height:52px;
+    box-shadow:0 4px 10px rgba(20,20,60,.25);min-height:42px;
   }
   .level-grid button small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:900;opacity:.95}
   .level-grid button:disabled{filter:grayscale(.85);opacity:.45;cursor:default}
   .level-grid button:active:not(:disabled){transform:scale(.93)}
-  .grid-label{font-size:12px;font-weight:900;opacity:.7;margin-top:14px;letter-spacing:2px}
+  .grid-label{font-size:12px;font-weight:900;opacity:.7;margin-top:9px;letter-spacing:2px}
   #endTitle{font-family:Jua,sans-serif;font-size:clamp(38px,9vw,56px);line-height:1.1;margin:4px 0}
   #endStars{font-size:44px;letter-spacing:6px;color:#ffb300;text-shadow:0 3px 0 rgba(0,0,0,.15);min-height:54px}
   #endText{font-weight:800;font-size:15px;line-height:1.6;margin:4px 0 6px}
@@ -119,6 +119,24 @@
     html[lang="en"] .level-grid button small{font-size:7.5px}
     html[lang="en"] .hud-btns button{font-size:11px}
   }
+
+  /* ---------- 개미 속도 ---------- */
+  #speedBar{
+    display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;padding:5px 12px;box-shadow:var(--shadow);
+  }
+  #speedLabel{font-family:Jua,sans-serif;font-size:17px;white-space:nowrap}
+  .speed-btns{display:flex;gap:5px;flex:1;justify-content:center}
+  .speed-btn{
+    flex:1;max-width:96px;min-height:36px;border-radius:12px;font-family:Jua,sans-serif;font-size:18px;
+    background:var(--panel2);color:var(--ink);border:2px solid var(--line);
+  }
+  .speed-btn.active{
+    background:linear-gradient(135deg,#ff7a00,#ff3355);color:#fff;border-color:transparent;
+    box-shadow:0 4px 12px rgba(255,51,85,.35);
+  }
+  .speed-btn:active{transform:scale(.94)}
+  #speedDesc{font-weight:900;font-size:13px;min-width:70px;text-align:right;color:var(--accent);white-space:nowrap}
 
   /* ---------- Waiting + hand ---------- */
   #waitingBar{
@@ -143,7 +161,7 @@
   .slot .slot-empty{opacity:.45;font-size:12px}
   #deckInfo{font-size:12px;font-weight:900;opacity:.75;white-space:nowrap;text-align:right}
 
-  #hand{display:flex;gap:8px}
+  #hand{display:flex;gap:6px}
   .ant-card{
     flex:1;min-width:0;border-radius:18px;padding:7px 4px 8px;color:#fff;position:relative;
     box-shadow:0 8px 20px rgba(20,20,60,.32),inset 0 -5px 0 rgba(0,0,0,.18);
@@ -174,22 +192,32 @@
     .progress-top{font-size:12px}
     #message{font-size:11.5px}
     .ant-card{padding:5px 3px 6px}
-    .ant-card svg{width:42px;height:27px}
+    .ant-card svg{width:38px;height:25px}
     .ant-card .cnt{font-size:22px}
-    .ant-card .can{font-size:10.5px;padding:2px 5px}
-    #waitingBar .w-label{font-size:15px}
+    .ant-card .can{font-size:10px;padding:2px 4px}
+    #waitingBar .w-label{font-size:14px}
+    #waitingBar{gap:5px;padding:6px 8px}
+    #waitingSlots{gap:5px}
+    .slot{gap:3px;padding:2px 2px}
+    .slot svg{width:22px;height:16px}
+    .slot .slot-text{font-size:11.5px}
+    .slot small{font-size:9.5px}
     #deckInfo{display:none}
+    #speedBar{gap:7px;padding:5px 9px}
+    #speedLabel{font-size:15px}
+    .speed-btn{min-height:34px;font-size:16px}
+    #speedDesc{min-width:54px;font-size:12px}
     .overlay{padding:8px}
     .panel{padding:12px 14px 12px;border-radius:20px}
     .game-title{font-size:37px}
     .tagline{font-size:13.5px;margin-bottom:2px}
-    .ant-trail{height:30px}
+    .ant-trail{height:24px}
     .ant-trail .trail-ant{width:40px}
-    .howto{font-size:12.5px;line-height:1.45;padding:8px 11px;margin:5px 0 9px}
+    .howto{font-size:12px;line-height:1.42;padding:7px 10px;margin:4px 0 7px}
     .big-btn{font-size:21px;padding:9px 28px;min-height:50px}
     .grid-label{margin-top:9px}
     .level-grid{grid-template-columns:repeat(6,1fr);gap:5px;margin-top:7px}
-    .level-grid button{min-height:44px;font-size:16px;padding:5px 1px 4px}
+    .level-grid button{min-height:36px;font-size:15px;padding:3px 1px 2px}
     .level-grid button small{font-size:8.5px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -206,12 +234,12 @@
   <header id="hud">
     <div class="level-box">
       <div id="levelLabel">1단계</div>
-      <div id="levelName">무지개 하트</div>
+      <div id="levelName">케이크 가게</div>
     </div>
     <div class="progress-wrap">
-      <div class="progress-top"><span id="remainText">블록 0개 남음</span><span id="percentText">0%</span></div>
+      <div class="progress-top"><span id="remainText">조각 0개 남음</span><span id="percentText">0%</span></div>
       <div class="bar"><div id="barFill"></div></div>
-      <div id="message">개미 카드를 눌러 그림을 해체해 보세요!</div>
+      <div id="message">개미 카드를 눌러 구조물을 해체해 보세요!</div>
     </div>
     <div class="hud-btns">
       <button id="menuBtn" type="button">메뉴</button>
@@ -222,7 +250,7 @@
   </header>
 
   <main id="sceneWrap">
-    <canvas id="game" aria-label="개미들이 색 블록 그림을 물어 나르는 게임 화면"></canvas>
+    <canvas id="game" aria-label="개미들이 건물과 탈것 구조물을 해체해 안의 음식을 물어 나르는 게임 화면"></canvas>
 
     <div class="overlay" id="startOverlay">
       <div class="panel">
@@ -230,15 +258,15 @@
           <button class="lang-btn" id="langKoBtn" type="button">한국어</button>
           <button class="lang-btn" id="langEnBtn" type="button">English</button>
         </div>
-        <h1 class="game-title" aria-label="Ant Hurry Up!"><span style="color:#ff3355">A</span><span style="color:#ff7a00">n</span><span style="color:#e6a800">t</span><span>&nbsp;</span><span style="color:#00c853">H</span><span style="color:#00b8d9">u</span><span style="color:#2962ff">r</span><span style="color:#7c4dff">r</span><span style="color:#ff40c4">y</span><span>&nbsp;</span><span style="color:#ff3355">U</span><span style="color:#ff7a00">p</span><span style="color:#00c853">!</span></h1>
-        <p class="tagline" id="tagline">개미 떼를 보내 알록달록 그림을 몽땅 물어 오세요!</p>
+        <h1 class="game-title" aria-label="Hungry Ant"><span style="color:#ff3355">H</span><span style="color:#ff7a00">u</span><span style="color:#e6a800">n</span><span style="color:#00c853">g</span><span style="color:#00b8d9">r</span><span style="color:#2962ff">y</span><span>&nbsp;</span><span style="color:#7c4dff">A</span><span style="color:#ff40c4">n</span><span style="color:#ff3355">t</span></h1>
+        <p class="tagline" id="tagline">건물과 탈것을 해체해 안에 숨은 음식을 몽땅 물어 오세요!</p>
         <div class="ant-trail" id="antTrail" aria-hidden="true"></div>
         <div class="howto" id="howto">
-          1. 아래 <b>색깔 개미 카드</b>를 누르면 그 색 개미 떼가 먼저 <b>대기 칸으로 이동해 줄지어 모여요.</b><br>
-          2. 물어 올 블록이 모자란 개미는 <b>대기 칸(3개)</b>에 남아 기다려요. 대기 칸이 모두 차면 넘치는 카드는 보낼 수 없어요. 카드의 <b>“지금 가능” 안내 숫자는 1~4단계에서만</b> 보여 주고, 5단계부터는 숨겨져요.
+          1. 구조물 안쪽에 음식이 숨어 있어요. 성·등대·배·기차·비행기·로켓처럼 단계마다 모양이 달라요. <b>바깥 겹부터</b> 해체해야 안쪽 음식에 닿을 수 있어요. 손패 5장에는 안쪽·음식 색 함정 카드도 섞여 있으니 아무거나 누르면 막혀요.<br>
+          2. 카드를 누르면 개미 떼가 먼저 <b>대기 칸(3개)</b>에 모였다 출동해요. 물어 올 조각이 없는 개미는 대기 칸에 남고, <b>3칸이 모두 막히면 실패</b>해요. “지금 가능” 안내 숫자는 <b>1~4단계에서만</b> 보여요. 개미 속도는 아래 <b>×1~×5 버튼</b>으로 조절할 수 있어요.
         </div>
         <button class="big-btn" id="playBtn" type="button">1단계 시작!</button>
-        <div class="grid-label" id="gridLabel">단계 고르기</div>
+        <div class="grid-label" id="gridLabel">구조물 고르기 · 30단계</div>
         <div class="level-grid" id="levelGrid"></div>
       </div>
     </div>
@@ -257,6 +285,17 @@
     </div>
   </main>
 
+  <section id="speedBar" aria-label="개미 속도">
+    <span id="speedLabel">개미 속도</span>
+    <div class="speed-btns" id="speedBtns" role="group" aria-label="개미 속도 선택">
+      <button type="button" class="speed-btn" data-speed="1">×1</button>
+      <button type="button" class="speed-btn" data-speed="2">×2</button>
+      <button type="button" class="speed-btn" data-speed="3">×3</button>
+      <button type="button" class="speed-btn" data-speed="5">×5</button>
+    </div>
+    <span id="speedDesc">보통</span>
+  </section>
+
   <section id="waitingBar" aria-label="대기 칸">
     <span class="w-label" id="waitingLabel">대기 칸</span>
     <div id="waitingSlots"></div>
@@ -268,7 +307,7 @@
 
 <script>
 "use strict";
-/* ================= 팔레트 ================= */
+/* ================= Hungry Ant: 건물과 음식 ================= */
 var COLORS = [
   {name:"빨강", main:"#ff3355", light:"#ff7a92", dark:"#c2183f", glyph:"●"},
   {name:"주황", main:"#ff7a00", light:"#ffb25e", dark:"#cc5f00", glyph:"▲"},
@@ -279,199 +318,633 @@ var COLORS = [
   {name:"보라", main:"#7c4dff", light:"#ab8bff", dark:"#5a2fd6", glyph:"♥"},
   {name:"분홍", main:"#ff40c4", light:"#ff8cdb", dark:"#d11a9c", glyph:"✿"},
   {name:"갈색", main:"#9c5a2e", light:"#c98a55", dark:"#74401e", glyph:"⬟"},
-  {name:"하양", main:"#f4f6ff", light:"#ffffff", dark:"#c3cbe8", glyph:"○"},
-  {name:"남색", main:"#2b3350", light:"#4c587e", dark:"#171d33", glyph:"✦"}
+  {name:"크림", main:"#ffe3ae", light:"#fff6e0", dark:"#dfa94f", glyph:"○"},
+  {name:"남색", main:"#2b3350", light:"#4c587e", dark:"#171d33", glyph:"✦"},
+  {name:"회색", main:"#78909c", light:"#b0bec5", dark:"#546e7a", glyph:"▣"},
+  {name:"민트", main:"#1de9b6", light:"#7ff5d8", dark:"#00b386", glyph:"♣"}
 ];
-var R=0,O=1,Y=2,G=3,T=4,B=5,P=6,PK=7,BR=8,W=9,NV=10;
-
-/* ================= 레벨 그림 (오리지널 픽셀 아트) ================= */
+var R=0,O=1,Y=2,G=3,T=4,B=5,P=6,PK=7,BR=8,W=9,NV=10,GY=11,MT=12;
 var GW=28, GH=21;
-function ell(x,y,cx,cy,rx,ry){var dx=(x-cx)/rx,dy=(y-cy)/ry;return dx*dx+dy*dy<=1;}
-function circ(x,y,cx,cy,r){return ell(x,y,cx,cy,r,r);}
-function rect(x,y,x1,x2,y1,y2){return x>=x1&&x<=x2&&y>=y1&&y<=y2;}
-function inPoly(x,y,pts){
-  var inside=false;
-  for(var i=0,j=pts.length-1;i<pts.length;j=i++){
-    var xi=pts[i][0],yi=pts[i][1],xj=pts[j][0],yj=pts[j][1];
-    if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;
-  }
-  return inside;
-}
-function band(v,stops,cols){for(var i=0;i<stops.length;i++)if(v>stops[i])return cols[i];return cols[cols.length-1];}
 
-var LEVELS=[
- {name:"무지개 하트", sky:["#7dd8ff","#e8fbff"], hill:"#8fe388", excess:10, draw:function(x,y,i,j){
-    var hx=x*1.18, hy=y*1.18+0.10;
-    var a=hx*hx+hy*hy-1;
-    if(a*a*a-hx*hx*hy*hy*hy>0.02)return -1;
-    if((i*7+j*13)%31===0)return W;
-    return band(y+0.28*x,[0.62,0.34,0.08,-0.18,-0.44,-0.68],[PK,R,O,Y,G,T,B]);
- }},
- {name:"알록달록 나비", sky:["#a5e8ff","#fff6d9"], hill:"#a5e88a", excess:11, draw:function(x,y,i,j){
-    var ax=Math.abs(x);
-    if(circ(x,y,0,0.80,0.17))return NV;
-    if(y>0.82&&Math.abs(ax-(0.14+(y-0.82)*0.85))<0.055)return NV;
-    if(ell(x,y,0,0,0.13,0.78))return band(y,[0.45,0.1,-0.3],[P,NV,P,BR]);
-    var wing=ell(x,y,ax>0?0.60:-0.60,0.34,0.62,0.46)||ell(x,y,ax>0?0.56:-0.56,-0.42,0.56,0.42);
-    if(!wing)return -1;
-    if(circ(x,y,ax>0?0.68:-0.68,0.40,0.14)||circ(x,y,ax>0?0.58:-0.58,-0.44,0.11))return Y;
-    if(circ(x,y,ax>0?0.40:-0.40,0.16,0.09))return W;
-    var d=Math.hypot(ax-0.12,y);
-    return band(d,[0.95,0.78,0.60,0.42],[PK,P,B,T,G]);
- }},
- {name:"우주 로켓", sky:["#2b2a6e","#7a5fd0"], hill:"#4c7a5e", excess:12, draw:function(x,y,i,j){
-    if((Math.abs(x)>0.78)&&((i*11+j*7)%17===0))return Y;
-    if(y<-0.52&&Math.abs(x)<0.30*(1-(-y-0.52)/0.48)){
-      return Math.abs(x)<0.14*(1-(-y-0.52)/0.48)?Y:O;
-    }
-    var fin=inPoly(x,y,[[0.40,0.02],[0.96,-0.58],[0.40,-0.58]])||
-            inPoly(x,y,[[-0.40,0.02],[-0.96,-0.58],[-0.40,-0.58]]);
-    if(fin)return y<-0.38?O:R;
-    var half=0.54*(y>0.30?Math.max(0.06,1-(y-0.30)*1.25):1);
-    if(Math.abs(x)>half||y<-0.58||y>0.98)return -1;
-    if(circ(x,y,0,0.22,0.20))return circ(x,y,0,0.22,0.14)?B:Y;
-    if(y>0.62)return R;
-    if(y<-0.34)return T;
-    if(Math.abs(x)>half-0.10)return PK;
-    return W;
- }},
- {name:"열대어", sky:["#4fc9e8","#d9fbff"], hill:"#3fae8a", excess:12, draw:function(x,y,i,j){
-    if(inPoly(x,y,[[0.52,0],[1.08,0.58],[1.08,-0.58]]))return band(y,[0.25,-0.05,-0.35],[O,Y,O,PK]);
-    if(!ell(x,y,-0.12,0,0.92,0.66))return -1;
-    if(circ(x,y,-0.62,0.20,0.13))return circ(x,y,-0.62,0.20,0.07)?NV:W;
-    if(ell(x,y,-0.05,-0.18,0.30,0.20)&&x>-0.3)return PK;
-    if(y<-0.42)return T;
-    return band(x,[0.45,0.18,-0.08,-0.34,-0.60],[PK,O,Y,G,T,B]);
- }},
- {name:"해바라기", sky:["#8fdcff","#fff3c4"], hill:"#7ed957", excess:13, draw:function(x,y,i,j){
-    if(rect(x,y,-0.09,0.09,-0.98,-0.30))return G;
-    if(ell(x,y,-0.42,-0.66,0.36,0.16)||ell(x,y,0.42,-0.80,0.36,0.16))return (i+j)%3===0?Y:G;
-    var dx=x,dy=y-0.28,r=Math.hypot(dx,dy),th=Math.atan2(dy,dx);
-    if(r>0.60+0.34*Math.abs(Math.cos(7*th)))return -1;
-    if(r<0.40)return (i+j)%2===0?BR:O;
-    if(r<0.48)return Y;
-    var sector=Math.floor(((th+Math.PI)/(Math.PI*2))*14)%3;
-    return [Y,O,PK][sector];
- }},
- {name:"반짝 사과", sky:["#9fe3ff","#eaffea"], hill:"#8fe388", excess:13, draw:function(x,y,i,j){
-    if(rect(x,y,-0.05,0.07,0.55,0.95))return BR;
-    if(ell(x,y,0.42,0.82,0.38,0.17))return (i+j)%3===0?Y:G;
-    var body=circ(x,y,-0.34,-0.02,0.64)||circ(x,y,0.34,-0.02,0.64)||ell(x,y,0,-0.30,0.80,0.64);
-    if(!body||circ(x,y,0,0.66,0.30))return -1;
-    if(ell(x,y,-0.42,0.18,0.20,0.34))return PK;
-    if((i*5+j*11)%37===0)return Y;
-    return band(y+0.35*x,[0.30,-0.05,-0.45],[PK,R,R,O]);
- }},
- {name:"버섯 집", sky:["#a8e6ff","#fff0f6"], hill:"#7ed957", excess:14, draw:function(x,y,i,j){
-    if(y<-0.84&&Math.abs(x)<1.05)return (i%4===0)?Y:G;
-    if(y>0.02&&ell(x,y,0,0.10,1.04,0.78)){
-      if(circ(x,y,-0.55,0.52,0.16)||circ(x,y,0.48,0.62,0.13)||circ(x,y,0.05,0.34,0.11))return W;
-      if(circ(x,y,0.78,0.30,0.10)||circ(x,y,-0.85,0.26,0.09))return Y;
-      return y>0.55?PK:R;
-    }
-    if(rect(x,y,-0.50,0.50,-0.86,0.10)){
-      if(rect(x,y,-0.16,0.16,-0.86,-0.28)||circ(x,y,0,-0.28,0.16))return circ(x,y,0.09,-0.55,0.045)?Y:P;
-      if(circ(x,y,-0.32,-0.18,0.11)||circ(x,y,0.32,-0.18,0.11))return T;
-      return (j%3===0)?Y:W;
-    }
-    return -1;
- }},
- {name:"꿀벌 친구", sky:["#8fdcff","#fff8d6"], hill:"#a5e88a", excess:14, draw:function(x,y,i,j){
-    if(ell(x,y,-0.12,0.66,0.42,0.24)||ell(x,y,0.38,0.70,0.38,0.22))return (i+j)%2?T:W;
-    if(inPoly(x,y,[[0.78,0.10],[1.10,-0.08],[0.78,-0.26]]))return NV;
-    if(circ(x,y,-0.80,0.02,0.36)){
-      if(circ(x,y,-0.88,0.14,0.09))return NV;
-      if(circ(x,y,-0.66,-0.14,0.10))return PK;
-      return Y;
-    }
-    if(!ell(x,y,0.05,-0.08,0.82,0.58))return -1;
-    var stripe=Math.floor((x+0.85)/0.30)%2;
-    return stripe?NV:Y;
- }},
- {name:"보석 왕관", sky:["#5a4fd0","#c9b8ff"], hill:"#5e8a6e", excess:15, draw:function(x,y,i,j){
-    var crown=inPoly(x,y,[[-0.98,-0.60],[-0.98,0.58],[-0.46,0.02],[0,0.80],[0.46,0.02],[0.98,0.58],[0.98,-0.60]]);
-    if(!crown){
-      if(circ(x,y,-0.98,0.70,0.12)||circ(x,y,0,0.92,0.12)||circ(x,y,0.98,0.70,0.12))return PK;
-      return -1;
-    }
-    if(circ(x,y,0,-0.05,0.17))return PK;
-    if(circ(x,y,-0.55,-0.18,0.13))return T;
-    if(circ(x,y,0.55,-0.18,0.13))return G;
-    if(y<-0.42)return (i%3===0)?P:R;
-    if((i*3+j*7)%29===0)return W;
-    return band(y,[0.35,0.0,-0.3],[Y,O,Y,O]);
- }},
- {name:"열기구", sky:["#7dd8ff","#ffe9f4"], hill:"#8fe388", excess:15, draw:function(x,y,i,j){
-    if(rect(x,y,-0.34,0.34,-0.98,-0.58))return (i+j)%2?BR:O;
-    if(y<-0.30&&y>-0.60&&(Math.abs(Math.abs(x)-(0.30+(-y-0.30)*1.1))<0.05))return BR;
-    if(!circ(x,y,0,0.30,0.74))return -1;
-    if(y<-0.28)return P;
-    return band(x,[0.52,0.30,0.10,-0.10,-0.30,-0.52],[P,B,T,G,Y,O,PK]);
- }},
- {name:"부엉이", sky:["#3a3a7e","#8a7fd0"], hill:"#3f6e52", excess:16, draw:function(x,y,i,j){
-    if(inPoly(x,y,[[-0.62,0.62],[-0.78,0.98],[-0.30,0.80]])||
-       inPoly(x,y,[[0.62,0.62],[0.78,0.98],[0.30,0.80]]))return P;
-    if(rect(x,y,-0.45,-0.18,-0.98,-0.84)||rect(x,y,0.18,0.45,-0.98,-0.84))return O;
-    if(!ell(x,y,0,-0.02,0.74,0.90))return -1;
-    if(circ(x,y,-0.30,0.36,0.24)||circ(x,y,0.30,0.36,0.24)){
-      if(circ(x,y,-0.30,0.36,0.10)||circ(x,y,0.30,0.36,0.10))return NV;
-      return W;
-    }
-    if(inPoly(x,y,[[-0.13,0.16],[0.13,0.16],[0,-0.04]]))return O;
-    if(ell(x,y,0,-0.42,0.46,0.48))return (i+j)%3===0?T:W;
-    if(Math.abs(x)>0.56)return NV;
-    return (j%3===0)?B:P;
- }},
- {name:"생일 케이크", sky:["#ffb8dd","#fff3d6"], hill:"#7ed957", excess:17, draw:function(x,y,i,j){
-    var flames=circ(x,y,-0.45,0.86,0.11)||circ(x,y,0,0.92,0.11)||circ(x,y,0.45,0.86,0.11);
-    if(flames)return circ(x,y,-0.45,0.86,0.05)||circ(x,y,0,0.92,0.05)||circ(x,y,0.45,0.86,0.05)?Y:O;
-    if(rect(x,y,-0.50,-0.40,0.42,0.78)||rect(x,y,-0.05,0.05,0.42,0.84)||rect(x,y,0.40,0.50,0.42,0.78))return T;
-    if(y<-0.86&&Math.abs(x)<1.08)return G;
-    var tier=-1;
-    if(rect(x,y,-0.55,0.55,-0.02,0.42))tier=0;
-    else if(rect(x,y,-0.78,0.78,-0.48,-0.02))tier=1;
-    else if(rect(x,y,-1.00,1.00,-0.88,-0.48))tier=2;
-    if(tier<0)return -1;
-    var top=[0.42,-0.02,-0.48][tier];
-    if(y>top-0.14+0.05*Math.sin(x*14))return W;
-    if(tier===1&&(circ(x,y,-0.45,-0.26,0.10)||circ(x,y,0.45,-0.26,0.10)))return R;
-    if(tier===2&&(circ(x,y,-0.65,-0.68,0.10)||circ(x,y,0,-0.68,0.10)||circ(x,y,0.65,-0.68,0.10)))return PK;
-    return [PK,P,T][tier];
- }}
+/* 음식 그림: 12x7 픽셀. 1~4는 음식 색 순서, .은 진열장 빈 공간 */
+var FOODS={
+ cake:{colors:[PK,W,R,T],glyph:"♥",rows:[
+  ".....33.....","....3333....","...111111...","..11111111..",
+  "..12222221..","..12222221..",".4444444444."]},
+ pizza:{colors:[O,Y,R,G],glyph:"●",rows:[
+  "111111111111","122232223221",".1222222221.","..12232221..",
+  "...122221...","....1221....",".....11....."]},
+ burger:{colors:[O,G,R,BR],glyph:"■",rows:[
+  "...111111...",".1114111411.","222222222222","333333333333",
+  "444444444444",".1111111111.","..11111111.."]},
+ icecream:{colors:[PK,T,R,O],glyph:"★",rows:[
+  ".....33.....","...111111...","..11111111..","..22222222..",
+  "...444444...","....4444....",".....44....."]},
+ donut:{colors:[PK,O,T,Y],glyph:"◎",rows:[
+  "...111111...",".1131114111.","1111....1111","222......222",
+  "2222....2222",".2222222222.","...222222..."]},
+ chocolate:{colors:[BR,NV,PK,W],glyph:"▦",rows:[
+  ".1111111111.",".1441441441.",".1111111111.",".4444444444.",
+  ".1111111111.",".3333333333.",".3333333333."]},
+ apple:{colors:[R,G,BR,W],glyph:"♥",rows:[
+  ".....32.....","....3222....","...111111...","..14111111..",
+  "..11111111..","...111111...","....1111...."]},
+ bread:{colors:[O,Y,BR,W],glyph:"▲",rows:[
+  "...111111...",".1111111111.","111411141111","111111111111",
+  "111111111111",".3333333333.","..33333333.."]},
+ cheese:{colors:[Y,O,W,BR],glyph:"◆",rows:[
+  ".........111",".......11111",".....1114111","...111111111",
+  ".11141111111","111111111411","222222222222"]},
+ candy:{colors:[PK,W,T,R],glyph:"✿",rows:[
+  "33...11...33","333.1111.333","333111111333","333122221333",
+  "333111111333","333.1111.333","33...11...33"]},
+ cupcake:{colors:[PK,T,R,O],glyph:"★",rows:[
+  ".....33.....","...111111...","..11141111..",".1111111111.",
+  "..22222222..","..22222222..","...222222..."]},
+ sushi:{colors:[NV,W,R,BR],glyph:"●",rows:[
+  ".1111..1111.","122221122221","123321123321","123321123321",
+  "122221122221",".1111..1111.","444444444444"]},
+ ramen:{colors:[Y,R,W,B],glyph:"○",rows:[
+  "..11111111..",".1111111111.","113111131111",".2222222222.",
+  "..22222222..","...222222...","....4444...."]},
+ honey:{colors:[Y,O,BR,W],glyph:"⬟",rows:[
+  "....3333....","...333333...","..11111111..",".1111111111.",
+  ".1222222221.",".1222222221.","..22222222.."]},
+ jam:{colors:[R,PK,W,G],glyph:"♥",rows:[
+  "...222222...","..22222222..","...111111...","..11111111..",
+  "..11333311..","..11333311..","...111111..."]},
+ milk:{colors:[W,B,PK,T],glyph:"■",rows:[
+  ".....22.....",".....22.....","....1111....","...111111...",
+  "...113311...","...122221...","...111111..."]},
+ popcorn:{colors:[W,R,Y,O],glyph:"★",rows:[
+  "..11.11.11..",".1111111111.","113111131111",".2222222222.",
+  "..24242424..","..22222222..","...222222..."]},
+ waffle:{colors:[O,Y,BR,W],glyph:"▦",rows:[
+  "111111111111","133133133131","111111111111","333333333333",
+  "111122221111","133122221331","444444444444"]},
+ cookie:{colors:[BR,NV,O,W],glyph:"●",rows:[
+  "...111111...",".1112111111.","111111211111","112111111211",
+  "111111211111",".1112111111.","...111111..."]},
+ macaron:{colors:[PK,W,T,R],glyph:"○",rows:[
+  "...111111...",".1111111111.","111111111111","222222222222",
+  "333333333333",".3333333333.","...333333..."]},
+ pudding:{colors:[Y,O,R,W],glyph:"▲",rows:[
+  ".....33.....","....2222....","...222222...","..11111111..",
+  "..11111111..",".1111111111.","444444444444"]},
+ pancake:{colors:[O,BR,Y,W],glyph:"●",rows:[
+  "....3333....","...222222...","..11111111..",".1111111111.",
+  "..11111111..",".1111111111.","444444444444"]},
+ taco:{colors:[Y,G,R,O],glyph:"▲",rows:[
+  "..22222222..",".2232232232.","111111111111","111411141111",
+  ".1111111111.","..11111111..","...111111..."]},
+ sandwich:{colors:[W,G,R,O],glyph:"■",rows:[
+  "444444444444","111111111111","222222222222","333333333333",
+  "111111111111","444444444444","............"]},
+ strawberry:{colors:[R,G,W,PK],glyph:"♥",rows:[
+  ".22.2222.22.","222222222222","111111111111","113111131111",
+  ".1111111111.","..11131111..","...111111..."]},
+ watermelon:{colors:[R,G,NV,W],glyph:"●",rows:[
+  "111111111111","113111131111","111111111111",".1111111111.",
+  "..44444444..","...222222...","....2222...."]},
+ muffin:{colors:[BR,O,R,Y],glyph:"★",rows:[
+  "...111111...",".1113111111.","111111111311",".2222222222.",
+  "..22222222..","..22222222..","...222222..."]},
+ lollipop:{colors:[R,W,PK,BR],glyph:"◎",rows:[
+  "...111111...",".1122222211.","112233332211",".1122222211.",
+  "...111111...",".....44.....",".....44....."]}
+};
+/* 구조물 팔레트: [바깥 겹(윗부분), 바깥 겹(몸통), 다음 겹(윗부분), 다음 겹(몸통), 안쪽 틀, 가장 안쪽]
+   음식 색과 겹치지 않는, 서로 어울리는 그라데이션 색 조합만 쓴다. */
+var PALETTES={
+ cakeShop:[NV,P,B,G,MT,Y,O], pizzaHouse:[NV,P,PK,B,T,MT,W], burgerTruck:[B,T,MT,Y,PK,P,W],
+ iceDome:[P,B,G,MT,Y,W,NV], donutCar:[NV,B,G,MT,BR,R,W], chocoFactory:[B,T,MT,G,Y,O,R],
+ fruitShip:[P,PK,B,T,MT,O,Y], breadCottage:[NV,P,PK,B,T,MT,G], cheesePyramid:[P,PK,R,G,T,B,MT],
+ candyCastle:[NV,B,G,MT,Y,O,BR], cupcakeBalloon:[B,G,MT,Y,W,BR,P], sushiTrain:[P,PK,O,Y,G,T,B],
+ ramenPlane:[NV,P,PK,T,MT,G,O], honeyWindmill:[G,MT,T,B,P,PK,R], jamLighthouse:[NV,B,T,MT,Y,O,BR],
+ milkBarn:[NV,P,R,O,Y,G,BR], popcornFerris:[NV,P,B,T,MT,G,BR], waffleBridge:[NV,P,PK,B,T,G,R],
+ cookieMushroom:[P,PK,R,Y,G,T,B], macaronRocket:[B,G,MT,Y,O,BR,NV], puddingSub:[NV,B,T,MT,G,PK,P],
+ pancakeManor:[P,B,T,MT,G,PK,NV], tacoStall:[NV,P,PK,B,T,MT,W], sandwichShip:[NV,P,PK,B,T,Y,BR],
+ strawberryTree:[B,T,MT,Y,O,BR,NV], melonMarket:[P,PK,O,Y,T,MT,B], muffinPagoda:[P,B,T,MT,G,PK,NV],
+ chocoCastle:[P,B,T,MT,G,Y,O], cakePalace:[P,B,G,MT,Y,O,NV], candyPalace:[NV,B,T,MT,G,Y,O]
+};
+/* 30단계 구조물: 이름, 영문 이름, 음식, 모양, 팔레트, 음식 위치(fx,fy), 질감, 하늘, 굴뚝 위치
+   모양마다 실루엣이 다르다: 가게·삼각 지붕 집·푸드트럭·돔·자동차·공장·배·오두막·피라미드·성·
+   열기구·기차·비행기·풍차·등대·헛간·관람차·다리·버섯 집·로켓·잠수함·저택·가판대·증기선·
+   나무 집·시장·탑(파고다)·요새·궁전 등 건물과 탈것을 섞었다. */
+var BUILDINGS=[
+ {name:"케이크 가게",en:"Cake Shop",food:"cake",struct:"shop",pal:"cakeShop",fx:7,fy:8,tex:"brick",sky:0},
+ {name:"피자 집",en:"Pizza House",food:"pizza",struct:"gable",pal:"pizzaHouse",fx:7,fy:10,tex:"brick",sky:1,chimney:[19,1]},
+ {name:"햄버거 트럭",en:"Burger Truck",food:"burger",struct:"truck",pal:"burgerTruck",fx:3,fy:6,tex:"metal",sky:0},
+ {name:"아이스크림 돔",en:"Ice Cream Dome",food:"icecream",struct:"dome",pal:"iceDome",fx:7,fy:8,tex:"roof",sky:3},
+ {name:"도넛 자동차",en:"Donut Car",food:"donut",struct:"car",pal:"donutCar",fx:7,fy:7,tex:"metal",sky:1},
+ {name:"초콜릿 공장",en:"Chocolate Factory",food:"chocolate",struct:"factory",pal:"chocoFactory",fx:7,fy:9,tex:"brick",sky:4,chimney:[4,0]},
+ {name:"과일 배",en:"Fruit Ship",food:"apple",struct:"ship",pal:"fruitShip",fx:7,fy:10,tex:"plank",sky:5},
+ {name:"빵집 오두막",en:"Bakery Cottage",food:"bread",struct:"cottage",pal:"breadCottage",fx:7,fy:9,tex:"plank",sky:0,chimney:[4,0]},
+ {name:"치즈 피라미드",en:"Cheese Pyramid",food:"cheese",struct:"pyramid",pal:"cheesePyramid",fx:7,fy:11,tex:"brick",sky:6},
+ {name:"사탕 성",en:"Candy Castle",food:"candy",struct:"castle",pal:"candyCastle",fx:7,fy:9,tex:"brick",sky:1},
+ {name:"컵케이크 열기구",en:"Cupcake Balloon",food:"cupcake",struct:"balloon",pal:"cupcakeBalloon",fx:7,fy:5,tex:"stripeV",sky:0},
+ {name:"초밥 기차",en:"Sushi Train",food:"sushi",struct:"train",pal:"sushiTrain",fx:6,fy:8,tex:"metal",sky:5,chimney:[21,2]},
+ {name:"라면 비행기",en:"Ramen Airplane",food:"ramen",struct:"plane",pal:"ramenPlane",fx:7,fy:8,tex:"metal",sky:3},
+ {name:"꿀 풍차",en:"Honey Windmill",food:"honey",struct:"windmill",pal:"honeyWindmill",fx:7,fy:10,tex:"plank",sky:1},
+ {name:"잼 등대",en:"Jam Lighthouse",food:"jam",struct:"lighthouse",pal:"jamLighthouse",fx:7,fy:10,tex:"stripeH",sky:7},
+ {name:"우유 헛간",en:"Milk Barn",food:"milk",struct:"barn",pal:"milkBarn",fx:5,fy:10,tex:"plank",sky:0},
+ {name:"팝콘 관람차",en:"Popcorn Ferris Wheel",food:"popcorn",struct:"ferris",pal:"popcornFerris",fx:7,fy:7,tex:"metal",sky:8},
+ {name:"와플 다리",en:"Waffle Bridge",food:"waffle",struct:"bridge",pal:"waffleBridge",fx:7,fy:7,tex:"brick",sky:3},
+ {name:"쿠키 버섯 집",en:"Cookie Mushroom House",food:"cookie",struct:"mushroom",pal:"cookieMushroom",fx:7,fy:7,tex:"plank",sky:4},
+ {name:"마카롱 로켓",en:"Macaron Rocket",food:"macaron",struct:"rocket",pal:"macaronRocket",fx:7,fy:8,tex:"metal",sky:9},
+ {name:"푸딩 잠수함",en:"Pudding Submarine",food:"pudding",struct:"submarine",pal:"puddingSub",fx:7,fy:9,tex:"metal",sky:10},
+ {name:"팬케이크 저택",en:"Pancake Manor",food:"pancake",struct:"manor",pal:"pancakeManor",fx:7,fy:10,tex:"brick",sky:5,chimney:[8,3]},
+ {name:"타코 가판대",en:"Taco Stall",food:"taco",struct:"stall",pal:"tacoStall",fx:7,fy:8,tex:"plank",sky:1},
+ {name:"샌드위치 증기선",en:"Sandwich Steamship",food:"sandwich",struct:"steamship",pal:"sandwichShip",fx:7,fy:10,tex:"plank",sky:7,chimney:[18,1]},
+ {name:"딸기 나무 집",en:"Strawberry Tree House",food:"strawberry",struct:"tree",pal:"strawberryTree",fx:7,fy:5,tex:"leaf",sky:4},
+ {name:"수박 시장",en:"Watermelon Market",food:"watermelon",struct:"arcade",pal:"melonMarket",fx:7,fy:10,tex:"brick",sky:0},
+ {name:"머핀 탑",en:"Muffin Pagoda",food:"muffin",struct:"pagoda",pal:"muffinPagoda",fx:7,fy:10,tex:"roof",sky:8},
+ {name:"초콜릿 요새",en:"Chocolate Fortress",food:"chocolate",struct:"fortress",pal:"chocoCastle",fx:7,fy:9,tex:"brick",sky:6},
+ {name:"케이크 궁전",en:"Cake Palace",food:"cake",struct:"palace",pal:"cakePalace",fx:7,fy:10,tex:"brick",sky:5},
+ {name:"사탕 궁전",en:"Candy Palace",food:"lollipop",struct:"grandpalace",pal:"candyPalace",fx:7,fy:11,tex:"brick",sky:9}
 ];
-
-function buildGrid(levelIdx){
-  var lv=LEVELS[levelIdx], grid=[], counts={}, total=0;
-  for(var j=0;j<GH;j++){
-    grid.push([]);
-    for(var i=0;i<GW;i++){
-      var x=(i/(GW-1))*2-1, y=1-(j/(GH-1))*2;
-      var c=lv.draw(x*1.12,y,i,j);
-      grid[j].push(c);
-      if(c>=0){counts[c]=(counts[c]||0)+1;total++;}
-    }
-  }
-  return {grid:grid,counts:counts,total:total};
+var SKIES=[
+ ["#7dd8ff","#e8fbff","#8fe388"],["#a5e8ff","#fff6d9","#a5e88a"],
+ ["#2b2a6e","#7a5fd0","#4c7a5e"],["#4fc9e8","#d9fbff","#3fae8a"],
+ ["#8fdcff","#fff3c4","#7ed957"],["#ffb8dd","#fff3d6","#7ed957"],
+ ["#ffd9a0","#fff3d6","#e8c98a"],["#7ec8e8","#ffe9d6","#5ea8c8"],
+ ["#8a7fd0","#ffd9ec","#6e9a7e"],["#23235e","#5a4fa0","#3f6e52"],
+ ["#123a6e","#2b6ea8","#c8b088"]
+];
+var LEVELS=BUILDINGS.map(function(s){
+  var sk=SKIES[s.sky%SKIES.length];
+  return {name:s.name,en:s.en,sky:[sk[0],sk[1]],hill:sk[2]};
+});
+function levelParams(idx){
+  return {trapProb:0.86+Math.min(0.1,idx*0.004)};
 }
-
-/* ================= 덱 생성 (풀 수 있는 판 보장) ================= */
-function mulberry32(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-/* 그림 바깥에서 빈 칸만 밟아 닿을 수 있는 빈 칸 집합.
-   안쪽에 갇힌 빈 칸에 닿은 블록은 "겉으로 드러난" 것으로 치지 않는다. */
-function reachableEmpty(grid){
-  var reach=new Uint8Array(GW*GH), queue=[];
-  function seed(i,j){
-    if(grid[j][i]<0&&!reach[j*GW+i]){reach[j*GW+i]=1;queue.push(i,j);}
+function depthMap(grid){
+  var depth=[],q=[];
+  for(var j=0;j<GH;j++){depth.push(new Array(GW).fill(0));}
+  for(var j2=0;j2<GH;j2++)for(var i=0;i<GW;i++){
+    if(grid[j2][i]<0)continue;
+    if(i===0||j2===0||i===GW-1||j2===GH-1||grid[j2][i-1]<0||grid[j2][i+1]<0||grid[j2-1][i]<0||grid[j2+1][i]<0){depth[j2][i]=1;q.push([i,j2]);}
   }
+  var head=0;
+  while(head<q.length){
+    var c=q[head++],cx=c[0],cy=c[1];
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+      var ni=cx+d[0],nj=cy+d[1];
+      if(ni<0||nj<0||ni>=GW||nj>=GH)return;
+      if(grid[nj][ni]>=0&&depth[nj][ni]===0){depth[nj][ni]=depth[cy][cx]+1;q.push([ni,nj]);}
+    });
+  }
+  return depth;
+}
+/* 구조물 외곽: 가로 26칸(dx 0~25) x 세로 20칸(dy 0~19).
+   모양마다 실루엣이 다르며, 음식(12x7)은 구조물 안쪽에 들어가
+   바깥 겹부터 해체해야 닿을 수 있게 감싸여 있다.
+   zone 0 = 지붕·돛·날개 등 윗부분/부속, zone 1 = 몸통. */
+var DET={NONE:0,ROOF:1,BRICK:2,SIGN:3,AWNING:4,DOOR:5,WINDOW:6,WHEEL:7,FOOD:8,CHIMNEY:9,STEP:10,COUNTER:11,ARCH:12,
+  PORTHOLE:13,STRIPE_H:14,STRIPE_V:15,LAMP:16,SAIL:17,LEAF:18,PLANK:19,METAL:20,BLADE:21,CABIN:22,FLAME:23,ROPE:24,WING:25,SPOT:26};
+var TEXDET={brick:DET.BRICK,plank:DET.PLANK,metal:DET.METAL,leaf:DET.LEAF,roof:DET.ROOF,stripeH:DET.STRIPE_H,stripeV:DET.STRIPE_V};
+function buildingCell(struct,dx,dy){
+  var x=dx+0.5,y=dy+0.5;
+  function R(zone,det){return {zone:zone,det:det||DET.NONE};}
+  function rect(x0,x1,y0,y1){return dx>=x0&&dx<=x1&&dy>=y0&&dy<=y1;}
+  function ell(cx,cy,rx,ry){var ex=(x-cx)/rx,ey=(y-cy)/ry;return ex*ex+ey*ey<=1;}
+  function trap(y0,y1,cx,hw0,hw1){
+    if(y<y0||y>y1)return false;
+    var t=(y-y0)/(y1-y0);
+    return Math.abs(x-cx)<=hw0+(hw1-hw0)*t;
+  }
+  function poly(pts){
+    var inside=false;
+    for(var i=0,j=pts.length-1;i<pts.length;j=i++){
+      var xi=pts[i][0],yi=pts[i][1],xj=pts[j][0],yj=pts[j][1];
+      if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;
+    }
+    return inside;
+  }
+  function tri(x1,y1,x2,y2,x3,y3){return poly([[x1,y1],[x2,y2],[x3,y3]]);}
+  function line(x1,y1,x2,y2,w){
+    var vx=x2-x1,vy=y2-y1,wx=x-x1,wy=y-y1;
+    var t=Math.max(0,Math.min(1,(wx*vx+wy*vy)/(vx*vx+vy*vy)));
+    return Math.hypot(x-(x1+vx*t),y-(y1+vy*t))<=w/2;
+  }
+  switch(struct){
+    case "shop":
+      if(rect(7,18,0,1))return R(0,DET.SIGN);
+      if(trap(2,5,13,9,12.5))return R(0,DET.AWNING);
+      if(rect(5,20,5,5))return R(0,DET.AWNING);
+      if(rect(3,22,6,6)||rect(2,23,7,17)||rect(1,24,18,19)){
+        if(rect(3,4,8,10)||rect(21,22,8,10)||rect(3,4,13,15)||rect(21,22,13,15))return R(1,DET.WINDOW);
+        if(rect(11,14,16,18))return R(1,DET.DOOR);
+        if(rect(9,16,19,19))return R(1,DET.STEP);
+        return R(1,DET.NONE);
+      }
+      return null;
+    case "gable":
+      if(rect(19,20,1,4))return R(0,DET.CHIMNEY);
+      if(rect(12,13,4,5)&&tri(13,0,0,8,26,8))return R(0,DET.WINDOW);
+      if(tri(13,0,0,8,26,8))return R(0,DET.ROOF);
+      if(rect(3,22,8,19)){
+        if(rect(3,4,10,12)||rect(21,22,10,12)||rect(3,4,15,17)||rect(21,22,15,17))return R(1,DET.WINDOW);
+        if(rect(11,14,16,19))return R(1,DET.DOOR);
+        return R(1,DET.NONE);
+      }
+      return null;
+    case "truck":
+      if(rect(3,14,1,2))return R(0,DET.SIGN);
+      if(rect(5,5,19,19)||rect(20,20,19,19))return R(1,DET.WHEEL);
+      if(rect(2,24,18,18))return R(1,DET.METAL);
+      if(rect(18,21,9,11))return R(1,DET.WINDOW);
+      if(rect(24,24,13,14))return R(1,DET.LAMP);
+      if(poly([[17,18],[17,8],[21,8],[25,12],[25,18]]))return R(1,DET.NONE);
+      if(rect(1,16,3,17))return R(1,dy===3?DET.AWNING:DET.NONE);
+      return null;
+    case "dome":
+      if(rect(11,14,1,2)&&ell(13,11,12.5,11))return R(0,DET.SIGN);
+      if(rect(3,22,18,19))return R(1,DET.STEP);
+      if(ell(13,11,12.5,11)){
+        if(rect(4,5,10,12)||rect(20,21,10,12))return R(1,DET.WINDOW);
+        if(rect(11,14,15,19))return R(1,DET.DOOR);
+        return R(dy<8?0:1,dy<8?DET.ROOF:DET.NONE);
+      }
+      return null;
+    case "car":
+      if(rect(5,5,19,19)||rect(19,19,19,19))return R(1,DET.WHEEL);
+      if(rect(3,22,18,18))return R(1,DET.METAL);
+      if(rect(9,11,4,5)||rect(14,16,4,5))return R(0,DET.WINDOW);
+      if(trap(2,10,13,6.5,9))return R(0,DET.NONE);
+      if(rect(23,23,12,13))return R(1,DET.LAMP);
+      if(rect(2,23,10,17)||ell(13,14,12.5,4)){
+        if(rect(10,10,14,16)||rect(15,15,14,16))return R(1,DET.DOOR);
+        return R(1,DET.NONE);
+      }
+      return null;
+    case "factory":
+      if(rect(3,5,0,6)||rect(20,22,0,7))return R(0,DET.CHIMNEY);
+      if(poly([[1,9],[1,4],[9,9],[9,4],[17,9],[17,4],[24,9]]))return R(0,DET.ROOF);
+      if(rect(1,24,7,19)){
+        if(rect(2,4,10,12)||rect(21,23,10,12))return R(0,DET.WINDOW);
+        if(rect(11,14,16,19))return R(0,DET.DOOR);
+        return R(0,DET.NONE);
+      }
+      return null;
+    case "ship":
+      if(rect(14,16,0,0))return R(0,DET.SIGN);
+      if(rect(12,13,0,8))return R(0,DET.PLANK);
+      if(tri(14,1,14,8,23,8)||tri(12,2,12,8,4,8))return R(0,DET.SAIL);
+      if(rect(1,24,8,8))return R(0,DET.SIGN);
+      if(rect(1,2,7,7)||rect(23,24,7,7))return R(1,DET.PLANK);
+      if(trap(9,20,13,12,7.5)){
+        if((dx===4&&dy===11)||(dx===21&&dy===11)||(dx===5&&dy===14)||(dx===20&&dy===14))return R(1,DET.PORTHOLE);
+        return R(1,DET.PLANK);
+      }
+      return null;
+    case "cottage":
+      if(rect(4,5,0,4))return R(0,DET.CHIMNEY);
+      if(rect(11,14,5,6)&&trap(2,7,13,3,12.5))return R(0,DET.SIGN);
+      if(trap(2,7,13,3,12.5))return R(0,DET.ROOF);
+      if(rect(3,22,7,19)){
+        if(rect(3,4,9,11)||rect(21,22,9,11)||rect(3,4,14,16)||rect(21,22,14,16))return R(1,DET.WINDOW);
+        if(rect(11,14,15,19))return R(1,DET.DOOR);
+        return R(1,DET.NONE);
+      }
+      return null;
+    case "pyramid":
+      if(tri(13,0,8,4,18,4))return R(0,DET.SIGN);
+      if(trap(3,20,13,6,13)){
+        if(rect(12,13,5,6))return R(0,DET.SIGN);
+        if(rect(11,14,16,19))return R(1,DET.DOOR);
+        return R(dy<10?0:1,DET.BRICK);
+      }
+      return null;
+    case "castle":
+      if(rect(3,5,0,0)||rect(20,22,0,0)||rect(3,3,1,1)||rect(22,22,1,1))return R(0,DET.SIGN);
+      if(tri(4,1,0,6,8,6)||tri(22,1,18,6,26,6)||tri(13,0,8,5,18,5))return R(0,DET.ROOF);
+      if(rect(12,13,5,6))return R(1,DET.WINDOW);
+      if(rect(10,15,4,7)||rect(1,6,6,19)||rect(19,24,6,19)||rect(7,18,7,19)){
+        if(rect(3,3,8,10)||rect(22,22,8,10)||rect(3,3,13,15)||rect(22,22,13,15))return R(1,DET.WINDOW);
+        if(rect(11,14,15,19))return R(1,DET.DOOR);
+        return R(1,DET.NONE);
+      }
+      return null;
+    case "balloon":
+      if(rect(11,14,1,2)&&ell(13,7.5,12,7.5))return R(0,DET.SIGN);
+      if(ell(13,7.5,12,7.5))return R(0,DET.STRIPE_V);
+      if(rect(8,17,17,19))return R(1,DET.COUNTER);
+      if(trap(14,17,13,6,5))return R(1,DET.ROPE);
+      return null;
+    case "train":
+      if(rect(20,22,2,6))return R(0,DET.CHIMNEY);
+      if(rect(5,5,19,19)||rect(11,11,19,19)||rect(19,19,19,19))return R(1,DET.WHEEL);
+      if(rect(2,24,16,18))return R(1,DET.METAL);
+      if(tri(23,14,26,20,19,20))return R(0,DET.PLANK);
+      if(rect(23,23,8,9))return R(1,DET.LAMP);
+      if(ell(17,7,2.5,2))return R(0,DET.METAL);
+      if(trap(2,4,7,6.5,5.5))return R(0,DET.ROOF);
+      if(rect(4,7,5,8))return R(1,DET.WINDOW);
+      if(rect(2,11,4,15)){
+        if(rect(3,5,12,13))return R(1,DET.SIGN);
+        return R(1,DET.NONE);
+      }
+      if(rect(12,23,6,15)||ell(23,10.5,2.5,4.5))return R(1,DET.METAL);
+      return null;
+    case "plane":
+      if(rect(4,5,5,6))return R(0,DET.SIGN);
+      if(poly([[2,11],[3,3],[7,3],[9,10]]))return R(0,DET.WING);
+      if(poly([[2,13],[7,17],[9,13]]))return R(0,DET.WING);
+      if(poly([[11,13],[16,13],[22,19],[18,19]]))return R(0,DET.WING);
+      if(rect(20,22,8,9))return R(1,DET.WINDOW);
+      if(ell(13,11,13,7)){
+        if((dx===4&&dy===10)||(dx===21&&dy===11))return R(1,DET.PORTHOLE);
+        return R(1,DET.METAL);
+      }
+      return null;
+    case "windmill":
+      if(rect(11,14,4,6))return R(0,DET.SIGN);
+      if(rect(1,4,0,2)||rect(21,24,0,2)||rect(1,4,9,11)||rect(21,24,9,11))return R(0,DET.BLADE);
+      if(line(13,5,2,1,2.4)||line(13,5,24,1,2.4)||line(13,5,2,10,2.4)||line(13,5,24,10,2.4))return R(0,DET.BLADE);
+      if(rect(12,13,8,9))return R(1,DET.WINDOW);
+      if(trap(5,8,13,4,7))return R(0,DET.ROOF);
+      if(trap(8,20,13,7.5,9.5)){
+        if(rect(11,14,16,19))return R(1,DET.DOOR);
+        return R(1,DET.PLANK);
+      }
+      return null;
+    case "lighthouse":
+      if(tri(13,0,8,3,18,3))return R(0,DET.ROOF);
+      if(rect(10,15,3,5))return R(0,DET.LAMP);
+      if(rect(6,19,6,6))return R(0,DET.METAL);
+      if(rect(2,23,19,19))return R(1,DET.BRICK);
+      if(rect(12,13,8,9))return R(1,DET.WINDOW);
+      if(trap(7,20,13,7.5,10.5)){
+        if(rect(11,14,16,19))return R(1,DET.DOOR);
+        return R(1,DET.STRIPE_H);
+      }
+      return null;
+    case "barn":
+      if(rect(11,14,4,6))return R(0,DET.WINDOW);
+      if(ell(23,6,3,3))return R(0,DET.ROOF);
+      if(poly([[3,10],[5,4],[9,2],[17,2],[20,4],[21,10]]))return R(0,DET.ROOF);
+      if(rect(21,25,6,19))return R(1,DET.METAL);
+      if(rect(2,20,9,19)){
+        if(rect(3,4,11,12)||rect(17,18,11,12))return R(1,DET.WINDOW);
+        if(rect(9,13,15,19))return R(1,DET.DOOR);
+        return R(1,DET.PLANK);
+      }
+      return null;
+    case "ferris":
+      if(rect(11,14,0,1)||rect(3,5,3,5)||rect(20,22,3,5)||rect(1,3,8,10)||
+         rect(22,24,8,10)||rect(4,6,14,16)||rect(19,21,14,16))return R(0,DET.CABIN);
+      if(rect(5,20,19,19))return R(1,DET.STEP);
+      if(ell(13,9,11.5,9)){
+        if(rect(11,14,8,10))return R(1,DET.SIGN);
+        var ex=(x-13)/11.5,ey=(y-9)/9,rr=ex*ex+ey*ey;
+        if(line(13,9,13,0,1.3)||line(13,9,2,9,1.3)||line(13,9,24,9,1.3)||
+           line(13,9,5,2,1.3)||line(13,9,21,2,1.3)||line(13,9,5,16,1.3)||line(13,9,21,16,1.3))
+          return R(rr>0.68?0:1,DET.BLADE);
+        if(rr>0.68)return R(0,DET.ARCH);
+        return R(1,DET.NONE);
+      }
+      if(line(13,10,6,20,2.4)||line(13,10,20,20,2.4))return R(1,DET.METAL);
+      return null;
+    case "bridge":
+      if(tri(3,4,0,9,7,9)||tri(23,4,19,9,26,9))return R(0,DET.ROOF);
+      if(tri(13,0,5,5,21,5))return R(0,DET.ROOF);
+      if(rect(11,14,5,6))return R(1,DET.SIGN);
+      if(rect(0,25,14,15))return R(1,DET.PLANK);
+      if(rect(5,20,5,14)||rect(1,5,9,14)||rect(20,24,9,14)){
+        if(rect(6,6,8,10)||rect(19,19,8,10)||rect(3,3,10,11)||rect(22,22,10,11))return R(1,DET.WINDOW);
+        return R(1,DET.NONE);
+      }
+      if(rect(1,4,15,19)||rect(21,24,15,19))return R(1,DET.BRICK);
+      if(ell(13,20,11,7)&&!ell(13,20,8,5))return R(0,DET.ARCH);
+      if(rect(0,0,12,13)||rect(25,25,12,13))return R(0,DET.PLANK);
+      return null;
+    case "mushroom":
+      if(rect(5,7,3,4)||rect(18,20,2,3)||rect(11,13,1,2))return R(0,DET.SPOT);
+      if(ell(13,7,13,7)&&dy<=9)return R(0,DET.NONE);
+      if(trap(9,20,13,7.5,8.5)){
+        if(rect(11,14,15,19))return R(1,DET.DOOR);
+        if(rect(7,7,12,13)||rect(18,18,12,13))return R(1,DET.WINDOW);
+        return R(1,DET.PLANK);
+      }
+      return null;
+    case "rocket":
+      if(rect(11,14,3,4)&&trap(0,6,13,0.6,8.5))return R(0,DET.SIGN);
+      if(trap(0,6,13,0.6,8.5))return R(0,DET.METAL);
+      if(rect(11,14,6,7))return R(1,DET.PORTHOLE);
+      if(poly([[4,11],[0,20],[4,20]])||poly([[21,11],[25,20],[21,20]]))return R(0,DET.WING);
+      if(tri(10,18,16,18,13,20))return R(0,DET.FLAME);
+      if(trap(16,18,13,3.5,2.5))return R(1,DET.METAL);
+      if(rect(4,21,6,16))return R(1,DET.METAL);
+      return null;
+    case "submarine":
+      if(rect(14,15,1,4)||rect(14,17,1,1))return R(0,DET.METAL);
+      if(rect(10,14,5,6))return R(0,DET.WINDOW);
+      if(rect(9,15,4,8))return R(0,DET.METAL);
+      if(rect(0,1,11,13))return R(0,DET.BLADE);
+      if(poly([[3,11],[0,6],[5,10]])||poly([[3,13],[0,18],[5,14]]))return R(0,DET.WING);
+      if(ell(13,12.5,13,6.5)){
+        if((dx===5&&dy===10)||(dx===20&&dy===10)||(dx===4&&dy===13)||(dx===21&&dy===13))return R(1,DET.PORTHOLE);
+        return R(1,DET.METAL);
+      }
+      return null;
+    case "manor":
+      if(rect(8,9,3,6)||rect(16,17,3,6))return R(0,DET.CHIMNEY);
+      if(tri(4,2,1,7,8,7)||tri(22,2,18,7,25,7))return R(0,DET.ROOF);
+      if(rect(11,14,7,8)&&trap(5,9,13,5,8.5))return R(0,DET.SIGN);
+      if(trap(5,9,13,5,8.5))return R(0,DET.ROOF);
+      if(rect(2,6,7,19)||rect(19,23,7,19)||rect(6,19,9,19)){
+        if(rect(3,4,9,11)||rect(21,22,9,11)||rect(3,4,14,16)||rect(21,22,14,16)||
+           rect(7,8,11,12)||rect(17,18,11,12))return R(1,DET.WINDOW);
+        if(rect(11,14,15,19))return R(1,DET.DOOR);
+        return R(1,DET.NONE);
+      }
+      return null;
+    case "stall":
+      if(rect(9,16,0,1))return R(0,DET.SIGN);
+      if(trap(2,6,13,7,12.5))return R(0,DET.AWNING);
+      if(rect(1,4,16,19)||rect(21,24,16,19))return R(1,DET.BRICK);
+      if(rect(3,22,15,19))return R(1,DET.COUNTER);
+      if(rect(3,4,6,15)||rect(21,22,6,15))return R(1,DET.PLANK);
+      if(rect(5,20,6,14)){
+        if(rect(5,6,8,9)||rect(19,20,8,9))return R(1,DET.WINDOW);
+        return R(1,DET.PLANK);
+      }
+      return null;
+    case "steamship":
+      if(rect(17,19,1,7))return R(0,DET.CHIMNEY);
+      if(rect(7,9,2,2))return R(0,DET.SIGN);
+      if(rect(6,6,2,9))return R(0,DET.PLANK);
+      if(rect(8,8,7,8)||rect(10,10,7,8)||rect(12,12,7,8)||rect(14,14,7,8)||rect(16,16,7,8)||rect(18,18,7,8))
+        return R(0,DET.WINDOW);
+      if(rect(4,21,5,10))return R(0,DET.NONE);
+      if(rect(1,24,10,10))return R(1,DET.SIGN);
+      if(tri(24,10,26,13,24,16))return R(1,DET.PLANK);
+      if(trap(10,20,13,13,9)){
+        if((dx===4&&dy===13)||(dx===21&&dy===13)||(dx===5&&dy===15)||(dx===20&&dy===15))return R(1,DET.PORTHOLE);
+        return R(1,DET.PLANK);
+      }
+      return null;
+    case "tree":
+      if(rect(5,6,3,4)||rect(19,20,4,5)||rect(12,13,1,2))return R(0,DET.SPOT);
+      if(rect(15,16,13,18))return R(1,DET.STEP);
+      if(tri(10,18,5,20,11,20)||tri(15,18,20,20,14,20))return R(1,DET.PLANK);
+      if(trap(12,20,13,3,4.5))return R(1,DET.PLANK);
+      if(rect(5,20,12,14))return R(1,DET.PLANK);
+      if(rect(5,20,7,12)){
+        if(rect(7,8,8,9)||rect(17,18,8,9))return R(1,DET.WINDOW);
+        return R(1,DET.PLANK);
+      }
+      if(ell(8,6,7.5,6)||ell(18,6,7.5,6)||ell(13,4,8.5,5))return R(0,DET.LEAF);
+      return null;
+    case "arcade":
+      if(rect(10,15,1,2)&&ell(13,9,10.5,9))return R(0,DET.SIGN);
+      if(ell(13,9,10.5,9)&&dy<=9)return R(0,DET.ARCH);
+      if(rect(2,6,9,10)||rect(19,23,9,10))return R(0,DET.AWNING);
+      if(rect(2,23,9,19)){
+        if(rect(3,5,12,15)||rect(20,22,12,15))return R(1,DET.WINDOW);
+        if(rect(11,14,15,19))return R(1,DET.DOOR);
+        return R(1,DET.NONE);
+      }
+      return null;
+    case "pagoda":
+      if(rect(11,14,3,4))return R(1,DET.WINDOW);
+      if(trap(0,3,13,3,7))return R(0,DET.ROOF);
+      if(rect(8,17,3,5))return R(1,DET.NONE);
+      if(trap(5,8,13,6,10.5))return R(0,DET.ROOF);
+      if(rect(7,7,9,10)||rect(18,18,9,10))return R(1,DET.WINDOW);
+      if(rect(5,20,8,11))return R(1,DET.NONE);
+      if(trap(11,14,13,8.5,12.5))return R(0,DET.ROOF);
+      if(rect(4,21,14,19)){
+        if(rect(5,6,15,16)||rect(19,20,15,16))return R(1,DET.WINDOW);
+        if(rect(11,14,16,19))return R(1,DET.DOOR);
+        return R(1,DET.NONE);
+      }
+      return null;
+    case "fortress":
+      if(rect(2,4,0,0)||rect(21,23,0,0)||rect(2,2,1,1)||rect(23,23,1,1))return R(0,DET.SIGN);
+      if(dy===2&&(dx===0||dx===2||dx===4||dx===20||dx===22||dx===24))return R(0,DET.BRICK);
+      if(dy===6&&dx>=6&&dx<=18&&dx%2===0)return R(0,DET.BRICK);
+      if(rect(0,5,3,19)||rect(20,25,3,19)||rect(6,19,7,19)){
+        if(rect(2,2,6,8)||rect(22,22,6,8)||rect(2,2,12,14)||rect(22,22,12,14)||
+           rect(8,8,9,10)||rect(17,17,9,10))return R(1,DET.WINDOW);
+        if(rect(11,14,14,19))return R(1,DET.DOOR);
+        return R(1,DET.BRICK);
+      }
+      return null;
+    case "palace":
+      if(rect(12,13,0,1))return R(0,DET.SIGN);
+      if(rect(11,14,4,5)&&ell(13,6,7,6))return R(0,DET.WINDOW);
+      if(ell(13,6,7,6))return R(0,DET.ROOF);
+      if(trap(7,10,4.5,2.5,4.5)||trap(7,10,21.5,2.5,4.5))return R(0,DET.ROOF);
+      if(rect(11,14,8,9))return R(1,DET.SIGN);
+      if(rect(1,8,10,19)||rect(17,24,10,19)||rect(7,18,9,19)){
+        if(rect(2,2,11,13)||rect(4,4,11,13)||rect(21,21,11,13)||rect(23,23,11,13))return R(1,DET.WINDOW);
+        if(dx===3||dx===6||dx===19||dx===22){
+          if(dy>=12&&dy<=18)return R(1,DET.STEP);
+        }
+        if(rect(11,14,15,19))return R(1,DET.DOOR);
+        return R(1,DET.NONE);
+      }
+      return null;
+    case "grandpalace":
+      if(rect(12,14,0,0))return R(0,DET.SIGN);
+      if(tri(13,1,8,6,18,6)||tri(4,3,1,8,7,8)||tri(22,3,18,8,25,8))return R(0,DET.ROOF);
+      if(rect(12,13,7,8))return R(1,DET.WINDOW);
+      if(dy===10&&(dx===7||dx===8||dx===17||dx===18))return R(0,DET.BRICK);
+      if(rect(9,16,6,19)||rect(2,6,8,19)||rect(19,23,8,19)||rect(2,23,9,19)){
+        if(rect(4,4,10,12)||rect(21,21,10,12)||rect(7,7,13,15)||rect(18,18,13,15))return R(1,DET.WINDOW);
+        if(rect(11,14,15,19))return R(1,DET.DOOR);
+        return R(1,DET.BRICK);
+      }
+      return null;
+  }
+  return R(1,DET.NONE);
+}
+function buildLevelData(idx){
+  var def=BUILDINGS[idx],par=levelParams(idx);
+  var pal=PALETTES[def.pal],food=FOODS[def.food];
+  var bx0=1,by0=0,bw=26,bh=20;
+  var win={x0:bx0+def.fx-1,x1:bx0+def.fx+12,y0:by0+def.fy-1,y1:by0+def.fy+7};
+  var grid=[],detail=[],mask=[],zoneMap=[];
+  for(var j=0;j<GH;j++){
+    grid.push(new Array(GW).fill(-1));
+    detail.push(new Array(GW).fill(0));
+    mask.push(new Array(GW).fill(-1));
+    zoneMap.push(new Array(GW).fill(0));
+  }
+  for(var dy=0;dy<bh;dy++)for(var dx=0;dx<bw;dx++){
+    var cell=buildingCell(def.struct,dx,dy);
+    if(!cell)continue;
+    var i=bx0+dx,j=by0+dy;
+    mask[j][i]=0;zoneMap[j][i]=cell.zone;detail[j][i]=cell.det;
+  }
+  /* 깊이(겹) 계산: 바깥 겹부터 해체해야 안쪽에 닿는다 */
+  var depth=depthMap(mask);
+  var groups={};
+  function addGroup(key,color,band,region,order){
+    if(!groups[key])groups[key]={color:color,count:0,band:band,region:region,order:order};
+    groups[key].count++;
+  }
+  for(var j2=0;j2<GH;j2++)for(var i2=0;i2<GW;i2++){
+    if(mask[j2][i2]<0)continue;
+    if(i2>=win.x0&&i2<=win.x1&&j2>=win.y0&&j2<=win.y1)continue; /* 음식 진열 공간 */
+    var band=Math.min(4,depth[j2][i2]-1);
+    var zone=zoneMap[j2][i2],color,order,sector;
+    if(band===0){color=zone===0?pal[0]:pal[1];order=zone;sector=zone;}
+    else if(band===1){color=zone===0?pal[2]:pal[3];order=2+zone;sector=zone;}
+    else if(band===2){color=pal[4];order=4;sector=0;}
+    else if(band===3){color=pal[5];order=5;sector=0;}
+    else{color=pal[6];order=6;sector=0;}
+    grid[j2][i2]=color;
+    if(detail[j2][i2]===DET.NONE&&def.tex)detail[j2][i2]=TEXDET[def.tex];
+    addGroup("0:"+band+":"+sector,color,band,0,order);
+  }
+  /* 음식 조각: 구조물 안쪽 진열 공간에 들어간다 */
+  for(var fy=0;fy<7;fy++)for(var fx=0;fx<12;fx++){
+    var ch=food.rows[fy].charAt(fx);
+    if(ch===".")continue;
+    var role=parseInt(ch,10)-1;
+    var fi=bx0+def.fx+fx,fj=by0+def.fy+fy;
+    grid[fj][fi]=food.colors[role];
+    detail[fj][fi]=DET.FOOD;
+    addGroup("1:"+role+":0",food.colors[role],10+role,1,10+role);
+  }
+  var counts={},total=0;
+  grid.forEach(function(row){row.forEach(function(c){if(c>=0){counts[c]=(counts[c]||0)+1;total++;}});});
+  var groupList=Object.keys(groups).map(function(k){return groups[k];}).sort(function(a,b){return a.order-b.order;});
+  groupList.forEach(function(g){
+    if(g.count>0&&g.count<4){
+      var target=null;
+      for(var q=0;q<groupList.length;q++){
+        var o=groupList[q];
+        if(o!==g&&o.region===g.region&&o.color===g.color&&o.count>=4&&o.order>g.order){target=o;break;}
+      }
+      if(!target)for(var q2=groupList.length-1;q2>=0;q2--){
+        var o2=groupList[q2];
+        if(o2!==g&&o2.region===g.region&&o2.color===g.color&&o2.count>=4){target=o2;break;}
+      }
+      if(target){target.count+=g.count;g.count=0;}
+    }
+  });
+  var pool=[];
+  groupList.forEach(function(g){
+    var left=g.count;
+    while(left>22){pool.push({color:g.color,count:22,band:g.band,region:g.region});left-=22;}
+    if(left>0)pool.push({color:g.color,count:left,band:g.band,region:g.region});
+  });
+  pool.forEach(function(c,i){c.poolIdx=i;c.id=i;});
+  var building={def:def,struct:def.struct,bx0:bx0,by0:by0,bw:bw,bh:bh,window:win,glyph:food.glyph,
+    chimney:def.chimney?{i:bx0+def.chimney[0],j:by0+def.chimney[1]}:null};
+  return {grid:grid,detail:detail,building:building,counts:counts,total:total,pool:pool,par:par};
+}
+function reachableEmpty(grid){
+  var reach=new Uint8Array(GW*GH),queue=[];
+  function seed(i,j){if(grid[j][i]<0&&!reach[j*GW+i]){reach[j*GW+i]=1;queue.push(i,j);}}
   for(var i=0;i<GW;i++){seed(i,0);seed(i,GH-1);}
   for(var j=0;j<GH;j++){seed(0,j);seed(GW-1,j);}
-  while(queue.length){
-    var cy=queue.pop(),cx=queue.pop();
-    if(cx>0)seed(cx-1,cy);
-    if(cx<GW-1)seed(cx+1,cy);
-    if(cy>0)seed(cx,cy-1);
-    if(cy<GH-1)seed(cx,cy+1);
-  }
+  while(queue.length){var cy=queue.pop(),cx=queue.pop();
+    if(cx>0)seed(cx-1,cy);if(cx<GW-1)seed(cx+1,cy);if(cy>0)seed(cx,cy-1);if(cy<GH-1)seed(cx,cy+1);}
   return reach;
 }
 function isExposed(grid,reach,i,j){
@@ -480,93 +953,185 @@ function isExposed(grid,reach,i,j){
          (grid[j-1][i]<0&&reach[(j-1)*GW+i])||(grid[j+1][i]<0&&reach[(j+1)*GW+i]);
 }
 function exposedCells(grid,color){
-  var reach=reachableEmpty(grid), out=[];
+  var reach=reachableEmpty(grid),out=[];
   for(var j=0;j<GH;j++)for(var i=0;i<GW;i++){
     if(grid[j][i]!==color)continue;
     if(isExposed(grid,reach,i,j))out.push([i,j]);
   }
   out.sort(function(a,b){
-    var sa=Math.hypot(a[0]-GW/2,(GH-a[1])*1.25), sb=Math.hypot(b[0]-GW/2,(GH-b[1])*1.25);
+    var sa=Math.hypot(a[0]-GW/2,(GH-a[1])*1.25),sb=Math.hypot(b[0]-GW/2,(GH-b[1])*1.25);
     return sa-sb;
   });
   return out;
 }
 function exposedCount(grid,color){return exposedCells(grid,color).length;}
-
-function generateDeck(levelIdx,baseGrid,counts,slots){
-  var lv=LEVELS[levelIdx];
-  var best=null;
-  for(var attempt=0;attempt<240;attempt++){
-    var rnd=mulberry32((levelIdx+1)*100003+attempt*7919+Math.floor(Math.random()*100000));
-    var grid=baseGrid.map(function(r){return r.slice();});
-    var unalloc={}, remaining=0;
-    Object.keys(counts).forEach(function(k){unalloc[k]=counts[k];remaining+=counts[k];});
-    var deck=[], waiting=[], peak=0, excessEvents=0, ok=true, guard=0;
-    function processWaiting(){
-      var progress=true;
-      while(progress){
-        progress=false;
-        for(var w=waiting.length-1;w>=0;w--){
-          var cells=exposedCells(grid,waiting[w].color);
-          var take=Math.min(waiting[w].count,cells.length);
-          for(var t=0;t<take;t++){grid[cells[t][1]][cells[t][0]]=-1;remaining--;}
-          if(take>0){waiting[w].count-=take;progress=true;}
-          if(waiting[w].count<=0)waiting.splice(w,1);
-        }
-      }
-    }
-    while(remaining>0&&guard++<300){
-      processWaiting();
-      if(remaining<=0)break;
-      var cands=[];
-      Object.keys(unalloc).forEach(function(k){
-        var c=+k;
-        if(unalloc[k]>0){
-          var ex=exposedCount(grid,c);
-          if(ex>0)cands.push({color:c,exposed:ex});
-        }
-      });
-      if(!cands.length){ok=false;break;}
-      cands.sort(function(a,b){return b.exposed-a.exposed;});
-      var pick;
-      if(rnd()<0.28&&cands.length>1)pick=cands[Math.floor(rnd()*cands.length)];
-      else pick=cands[Math.floor(Math.pow(rnd(),1.6)*cands.length)];
-      var size=pick.exposed+Math.floor(rnd()*(lv.excess+7))-6;
-      size=Math.max(10,Math.min(34,size));
-      if(unalloc[pick.color]-size<8)size=unalloc[pick.color];
-      size=Math.min(size,unalloc[pick.color]);
-      if(size>pick.exposed&&waiting.length>=slots)size=Math.min(size,pick.exposed);
-      if(size<=0){ok=false;break;}
-      deck.push({color:pick.color,count:size});
-      unalloc[pick.color]-=size;
-      var cells=exposedCells(grid,pick.color);
-      var take=Math.min(size,cells.length);
-      for(var t=0;t<take;t++){grid[cells[t][1]][cells[t][0]]=-1;remaining--;}
-      if(size>take){waiting.push({color:pick.color,count:size-take});excessEvents++;}
-      peak=Math.max(peak,waiting.length);
-      if(peak>slots){ok=false;break;}
-    }
-    processWaiting();
-    if(ok&&remaining===0&&deck.length>=11&&deck.length<=26){
-      var score=excessEvents*2-Math.abs(deck.length-16);
-      if(!best||score>best.score)best={deck:deck,score:score,excessEvents:excessEvents};
-      if(excessEvents>=4&&attempt>24)break;
+function copyGrid(g){return g.map(function(r){return r.slice();});}
+/* take up to count blocks of color by repeated peeling; mutates grid; returns taken */
+function takeRun(grid,color,count){
+  var taken=0;
+  while(taken<count){
+    var cells=exposedCells(grid,color);
+    if(!cells.length)break;
+    for(var k=0;k<cells.length&&taken<count;k++){
+      grid[cells[k][1]][cells[k][0]]=-1;taken++;
     }
   }
-  if(best)return best.deck;
-  /* 폴백: 색깔별로 잘게 나눈 덱 */
-  var fb=[];
-  Object.keys(counts).forEach(function(k){
-    var left=counts[k];
-    while(left>0){var n=Math.min(16,left);fb.push({color:+k,count:n});left-=n;}
-  });
-  return fb;
+  return taken;
+}
+function exposedCounts(grid){
+  var reach=reachableEmpty(grid),out={};
+  for(var j=0;j<GH;j++)for(var i=0;i<GW;i++){
+    var c=grid[j][i];
+    if(c>=0&&isExposed(grid,reach,i,j))out[c]=(out[c]||0)+1;
+  }
+  return out;
+}
+function runCapacity(grid,color){
+  var g=copyGrid(grid);
+  return takeRun(g,color,100000);
+}
+function mulberry32(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+
+/* ================= 덱 생성: 함정 카드가 섞인 손패 =================
+   손패 5장 중 바깥 겹 카드 1장과 안쪽·음식 색 함정 카드 4장으로 시작한다.
+   올바른 순서(바깥 겹부터)로는 항상 풀 수 있게, 의도한 풀이 순서를
+   시뮬레이션하면서 덱을 만든다. 아무거나 누르면 함정 카드가 대기 칸을
+   채우고, 3칸이 모두 막히면 실패한다. */
+function buildDeckAttempt(level,rnd){
+  var pool=level.pool.map(function(c){return {id:c.id,color:c.color,count:c.count,band:c.band,region:c.region,poolIdx:c.poolIdx};});
+  var byId={};pool.forEach(function(c){byId[c.id]=c;});
+  var grid=copyGrid(level.grid);
+  var remaining=level.total;
+  var waiting=[]; /* {color,count} held */
+  var inHand={},used={};
+  var hand=[],deckOrder=[],intended=[];
+  var capCache={},expCache=null;
+  function caps(color){if(!(color in capCache))capCache[color]=runCapacity(grid,color);return capCache[color];}
+  function expCounts(){if(!expCache)expCache=exposedCounts(grid);return expCache;}
+  function invalidate(){capCache={};expCache=null;}
+  function isReady(card){
+    return (expCounts()[card.color]||0)>0&&caps(card.color)>=card.count;
+  }
+  function availPool(){return pool.filter(function(c){return !inHand[c.id]&&!used[c.id];});}
+  function pickTrap(){
+    var ec=expCounts();var cands=availPool().filter(function(c){return !(ec[c.color]>0);});
+    if(!cands.length)cands=availPool().filter(function(c){return !isReady(c);});
+    if(!cands.length)return null;
+    cands.sort(function(a,b){return (b.region-a.region)||(b.band-a.band)||(b.count-a.count);});
+    var top=cands.slice(0,Math.min(4,cands.length));
+    return top[Math.floor(rnd()*top.length)];
+  }
+  function pickReady(){
+    var cands=availPool().filter(isReady);
+    if(!cands.length)return null;
+    cands.sort(function(a,b){return a.poolIdx-b.poolIdx;});
+    return cands[0];
+  }
+  function settle(){
+    var progress=true;
+    while(progress){
+      progress=false;
+      for(var w=waiting.length-1;w>=0;w--){
+        var take=takeRun(grid,waiting[w].color,waiting[w].count);
+        if(take>0){waiting[w].count-=take;remaining-=take;progress=true;}
+        if(waiting[w].count<=0)waiting.splice(w,1);
+      }
+    }
+  }
+  /* initial hand: 1 ready + 4 traps */
+  var first=pickReady();
+  if(!first)return null;
+  hand.push(first);inHand[first.id]=1;
+  for(var t=0;t<HAND_SIZE-1;t++){
+    var trap=pickTrap();
+    if(!trap)trap=pickReady();
+    if(!trap)break;
+    hand.push(trap);inHand[trap.id]=1;
+  }
+  /* shuffle hand positions */
+  for(var s=hand.length-1;s>0;s--){var r=Math.floor(rnd()*(s+1));var tmp=hand[s];hand[s]=hand[r];hand[r]=tmp;}
+  deckOrder=hand.map(function(c){return c.id;});
+  var guard=0;
+  while(remaining>0&&guard++<300){
+    if(!hand.length)return null;
+    var readyInHand=hand.filter(isReady);
+    var pick=null;
+    if(readyInHand.length){
+      readyInHand.sort(function(a,b){return (a.region-b.region)||(a.band-b.band)||(b.count-a.count);});
+      pick=readyInHand[0];
+    }else{
+      /* forced: choose max take, min remainder */
+      var bestScore=-1e9;
+      hand.forEach(function(c){
+        var cap=caps(c.color);
+        var score=Math.min(cap,c.count)-Math.max(0,c.count-cap)*3;
+        if(score>bestScore){bestScore=score;pick=c;}
+      });
+      if(waiting.length>=2)return null; /* would risk 3 held in intended play */
+    }
+    var pickIdx=hand.indexOf(pick);
+    intended.push(pick.id);
+    hand.splice(pickIdx,1);delete inHand[pick.id];used[pick.id]=1;
+    var taken=takeRun(grid,pick.color,pick.count);
+    remaining-=taken;
+    if(taken<pick.count)waiting.push({color:pick.color,count:pick.count-taken});
+    settle();invalidate();
+    if(waiting.length>=3)return null;
+    if(remaining<=0)break;
+    /* draw replacement */
+    var rest=availPool();
+    if(rest.length){
+      var readyNow=hand.filter(isReady).length;
+      var draw=null;
+      if(readyNow===0){
+        /* 함정 카드를 덱 중간에도 섞어, 아무거나 누르면 대기 칸이 차게 한다.
+           의도한 풀이에서는 대기 칸이 비어 있을 때만 이렇게 섞으므로
+           올바른 순서로는 항상 풀 수 있다. */
+        if(waiting.length<1&&rnd()<0.8)draw=pickTrap()||pickReady();
+        else draw=pickReady()||pickTrap();
+      }else if(readyNow>=2){
+        draw=pickTrap()||pickReady();
+      }else{
+        draw=(rnd()<level.par.trapProb)?(pickTrap()||pickReady()):(pickReady()||pickTrap());
+        /* ensure at least one ready remains in hand after draw if possible */
+        if(draw&&!isReady(draw)&&hand.filter(isReady).length===0){
+          var alt=pickReady();if(alt)draw=alt;
+        }
+      }
+      if(!draw)draw=rest[0];
+      hand.splice(pickIdx,0,draw);inHand[draw.id]=1;
+      deckOrder.push(draw.id);
+    }
+  }
+  if(remaining>0)return null;
+  if(waiting.length)return null;
+  /* deck must contain every pool card exactly once */
+  if(deckOrder.length!==pool.length)return null;
+  return {deck:deckOrder.map(function(id){var c=byId[id];return {id:c.id,color:c.color,count:c.count};}),
+          intended:intended};
+}
+
+function generateDeck(levelIdx,built){
+  for(var attempt=0;attempt<80;attempt++){
+    var rnd=mulberry32((levelIdx+1)*100003+attempt*7919+Math.floor(Math.random()*100000000));
+    var builtDeck=buildDeckAttempt(built,rnd);
+    if(builtDeck)return builtDeck.deck.map(function(c){return {color:c.color,count:c.count};});
+  }
+  /* 폴백: 겹 순서대로의 덱 (항상 풀 수 있음) */
+  return built.pool.map(function(c){return {color:c.color,count:c.count};});
+}
+var levelDataCache={};
+function buildGrid(levelIdx){
+  if(!levelDataCache[levelIdx])levelDataCache[levelIdx]=buildLevelData(levelIdx);
+  var d=levelDataCache[levelIdx];
+  return {grid:copyGrid(d.grid),detail:d.detail,building:d.building,counts:d.counts,total:d.total,pool:d.pool,par:d.par};
 }
 
 /* ================= 상태 ================= */
-var WAIT_SLOTS=3, HAND_SIZE=4;
+var WAIT_SLOTS=3, HAND_SIZE=5;
 var state={
-  level:0, grid:null, ghost:null, total:0, cleared:0, delivered:0,
+  level:0, grid:null, ghost:null, detail:null, building:null, total:0, cleared:0, delivered:0,
   deck:[], hand:[], waiting:[], ants:[], spawnQueue:[], holds:[],
   reserved:{}, particles:[], floaters:[],
   playing:false, paused:true, finished:false,
@@ -574,110 +1139,114 @@ var state={
   spawnTimer:0, marchTimer:0, checkTimer:0, cardStatTimer:0, squadSeq:1,
   lastMessage:null, endMode:null, endInfo:null
 };
-var progress={unlocked:1,stars:{},sound:true,lang:"ko"};
+var progress={unlocked:1,stars:{},sound:true,lang:"ko",speed:1};
 try{
   var saved=JSON.parse(localStorage.getItem("antRunProgressV1")||"null");
   if(saved&&saved.unlocked)progress=saved;
   if(progress.lang!=="en")progress.lang="ko";
+  if([1,2,3,5].indexOf(progress.speed)<0)progress.speed=1;
 }catch(e){}
 function saveProgress(){
   try{localStorage.setItem("antRunProgressV1",JSON.stringify(progress));}catch(e){}
 }
 /* ================= 언어 (한국어 / English) ================= */
-var COLOR_NAMES_EN=["Red","Orange","Yellow","Green","Teal","Blue","Purple","Pink","Brown","White","Navy"];
-var LEVEL_NAMES_EN=["Rainbow Heart","Colorful Butterfly","Space Rocket","Tropical Fish","Sunflower","Sparkling Apple","Mushroom House","Honeybee Friend","Jeweled Crown","Hot-Air Balloon","Owl","Birthday Cake"];
+var COLOR_NAMES_EN=["Red","Orange","Yellow","Green","Teal","Blue","Purple","Pink","Brown","Cream","Navy","Gray","Mint"];
 var STRINGS={
   ko:{
-    tagline:"개미 떼를 보내 알록달록 그림을 몽땅 물어 오세요!",
-    howto:"1. 아래 <b>색깔 개미 카드</b>를 누르면 그 색 개미 떼가 먼저 <b>대기 칸으로 이동해 줄지어 모여요.</b><br>2. 물어 올 블록이 모자란 개미는 <b>대기 칸(3개)</b>에 남아 기다려요. 대기 칸이 모두 차면 넘치는 카드는 보낼 수 없어요. 카드의 <b>“지금 가능” 안내 숫자는 1~4단계에서만</b> 보여 주고, 5단계부터는 숨겨져요.",
-    chooseLevel:"단계 고르기", menu:"메뉴", hint:"힌트", restart:"다시",
+    tagline:"건물과 탈것을 해체해 안에 숨은 음식을 몽땅 물어 오세요!",
+    howto:"1. 구조물 안쪽에 음식이 숨어 있어요. 성·등대·배·기차·비행기·로켓처럼 단계마다 모양이 달라요. <b>바깥 겹부터</b> 해체해야 안쪽 음식에 닿을 수 있어요. 손패 5장에는 안쪽·음식 색 함정 카드도 섞여 있으니 아무거나 누르면 막혀요.<br>2. 카드를 누르면 개미 떼가 먼저 <b>대기 칸(3개)</b>에 모였다 출동해요. 물어 올 조각이 없는 개미는 대기 칸에 남고, <b>3칸이 모두 막히면 실패</b>해요. “지금 가능” 안내 숫자는 <b>1~4단계에서만</b> 보여요. 개미 속도는 아래 <b>×1~×5 버튼</b>으로 조절할 수 있어요.",
+    chooseLevel:"구조물 고르기 · 30단계", menu:"메뉴", hint:"힌트", restart:"다시",
     soundOn:"소리 켬", soundOff:"소리 끔",
     hintTitle:"힌트 보기 (모든 단계에서 사용 가능)",
-    canvasLabel:"개미들이 색 블록 그림을 물어 나르는 게임 화면",
+    canvasLabel:"개미들이 건물과 탈것 구조물을 해체해 안의 음식을 물어 나르는 게임 화면",
     waitingSlotsLabel:"대기 칸", handLabel:"개미 카드", waiting:"대기 칸",
-    level:"{n}단계", blocksLeft:"블록 {n}개 남음",
-    msgInitial:"개미 카드를 눌러 그림을 해체해 보세요!",
+    level:"{n}단계", blocksLeft:"조각 {n}개 남음",
+    msgInitial:"개미 카드를 눌러 구조물을 해체해 보세요!",
     startLevel:"{n}단계 시작!", continueLevel:"{n}단계 이어서 하기!",
     locked:"잠김", levelLockedAria:"{n}단계 {name} 잠김", levelStartAria:"{n}단계 {name} 시작",
     phaseGather:"이동 중", phasePause:"출동 준비!", phaseDeploy:"출동 중", phaseHeld:"기다리는 중",
     slotAnts:"{color} {n}마리", empty:"비어 있음", cardsLeft:"남은 카드 {n}장",
     cardAria:"{color} 개미 {n}마리 보내기", antsUnit:"마리",
-    canNowAll:"지금 {n}개 가능<br>모두 출동!",
-    canNowWait:"지금 {n}개 가능<br>{m}마리 대기 칸행",
-    canNowFull:"지금 {n}개 가능<br>대기 칸 꽉 참",
-    msgStartGuide:"블록 {n}개! “지금 가능” 안내 숫자가 큰 카드부터 보내 보세요.",
-    msgStartNoGuide:"블록 {n}개! 5단계부터는 안내 숫자가 숨겨져요. 겉 블록을 보고 순서를 골라 보세요. 힌트 버튼은 쓸 수 있어요.",
-    msgWaitingFullOverflow:"대기 칸이 모두 찼어요! 넘치는 개미 {n}마리가 갈 곳이 없어요. 지금 물어 올 수 있는 카드부터 골라 주세요.",
-    msgWaitingFullDirect:"대기 칸이 모두 찼어요! 그래도 이 개미들은 모두 물어 올 수 있어 바로 출동해요.",
-    msgToWaiting:"{color} 개미 {n}마리, 먼저 대기 칸으로 이동해요!",
-    msgGathered:"{color} 개미들이 대기 칸에 모였어요. 잠시 뒤 출동해요!",
+    canNowAll:"지금 {n}개<br>모두 출동!",
+    canNowWait:"지금 {n}개<br>{m}마리 대기",
+    canNowFull:"지금 {n}개<br>대기 칸 꽉 참",
+    msgStartGuide:"조각 {n}개! 바깥 겹 색부터 보내세요.",
+    msgStartNoGuide:"조각 {n}개! 구조물 바깥 겹의 색을 보고 순서를 골라 보세요.",
+    msgWaitingFullOverflow:"대기 칸이 모두 찼어요! 한 칸이 빌 때까지 기다려 주세요.",
+    msgToWaiting:"{color} 개미 {n}마리, 대기 칸으로 이동해요!",
+    msgGathered:"{color} 개미들이 모였어요. 곧 출동해요!",
     go:"출동!", msgGo:"{color} 개미 출동!",
-    msgHeld:"{color} 개미 {n}마리는 물어 올 블록이 모자라 대기 칸에서 기다려요. 겉 블록을 치워 길을 열어 주세요!",
-    msgMoveToWaiting:"{color} 개미 {n}마리가 대기 칸으로 이동해 기다려요. 겉 블록을 치워 길을 열어 주세요!",
+    msgHeld:"{color} 개미 {n}마리는 대기 중이에요. 겉을 치워 길을 열어 주세요!",
+    msgMoveToWaiting:"{color} 개미 {n}마리가 대기 칸에서 기다려요. 겉을 치워 주세요!",
     msgWaitingPath:"대기 칸이 꽉 찼어요! 길이 열리길 기다리는 중…",
-    failWaitingFull:"대기 칸이 가득 찼어요!",
+    failWaitingFull:"대기 칸 3개가 모두 막혔어요!",
     failNoReturn:"대기 칸이 가득 차서 개미들이 돌아갈 곳이 없어요!",
     failCannotSend:"대기 칸이 가득 차서 더는 개미를 보낼 수 없어요!",
     failAllBlocked:"물어 올 수 있는 길이 모두 막혔어요!",
-    msgClear:"그림 해체 완료! 개미들이 마지막 블록까지 물어 오고 있어요.",
+    msgClear:"구조물 해체 완료! 개미들이 마지막 음식 조각까지 물어 오고 있어요.",
     endAllClear:"전 단계 정복!", endClear:"단계 성공!", endFail:"앗, 막혔어요!",
-    endClearText:"{n}단계 「{name}」 그림 {total}블록을 {sec}초 만에 해체했어요!<br>{tail}",
-    endClearTailLast:"모든 그림을 개미 떼가 물어 왔어요. 대단해요!",
-    endClearTail:"다음 그림은 더 크고 색도 많아요. 대기 칸 순서를 잘 골라 보세요.",
+    endClearText:"{n}단계 「{name}」 구조물을 해체해 음식까지 {total}조각을 {sec}초 만에 물어 왔어요!<br>{tail}",
+    endClearTailLast:"모든 구조물의 음식을 개미 떼가 물어 왔어요. 대단해요!",
+    endClearTail:"다음 구조물은 모양이 달라요. 바깥 겹부터 해체하는 순서를 잘 골라 보세요.",
     endFailText:"{reason}<br>{advice}",
-    endFailAdviceGuide:"“지금 가능” 안내 숫자가 개미 수에 가까운 카드부터 보내고, 대기 칸이 차면 겉 블록을 치우는 카드를 먼저 골라 보세요.",
-    endFailAdviceNoGuide:"겉으로 드러난 블록이 많은 색 카드부터 보내고, 대기 칸이 차면 겉 블록을 치우는 카드를 먼저 골라 보세요.",
+    endFailAdviceGuide:"안내 숫자가 개미 수와 같아지는 바깥 겹 색 카드부터 보내세요. 안내 숫자 0인 안쪽·음식 색 카드를 누르면 대기 칸만 차요.",
+    endFailAdviceNoGuide:"구조물 바깥 겹의 색과 같은 카드부터 보내세요. 안쪽·음식 색 카드를 먼저 누르면 대기 칸만 차서 막혀요.",
     nextLevel:"다음 단계", playFromStart:"처음부터 다시", retryLevel:"이 단계 다시 도전", replay:"다시 하기",
     msgNoCard:"지금 물어 올 수 있는 카드가 없어요. 카드 한 장을 대기 칸에 보내 새 카드를 받아 보세요.",
     waitBadge:"대기 {n}", waitBadgeAnts:"대기 {n} · {m}마리",
     delivered:"{n}개 배달!",
-    msgHint:"힌트: {color} 카드! 지금 {n}개까지 물어 올 수 있어요."
+    msgHint:"힌트: {color} 카드! 지금 {n}개까지 물어 올 수 있어요.",
+    speedLabel:"개미 속도", speedGroup:"개미 속도 선택",
+    speedDesc1:"보통", speedDesc2:"빠르게", speedDesc3:"아주 빠르게", speedDesc5:"번개처럼",
+    speedAria:"개미 속도 ×{n} ({desc})"
   },
   en:{
-    tagline:"Send your ant squad to carry away every block of the colorful picture!",
-    howto:"1. Tap a <b>colored ant card</b> below, and that color's ants first <b>move to a waiting slot and line up there.</b><br>2. Ants that can't find a block to carry stay in the <b>waiting slots (3 slots)</b>. If all waiting slots are full, you can't send a card with extra ants. The <b>“can take now” guide number</b> on cards is shown <b>only in Levels 1–4</b> and hidden from Level 5 on.",
-    chooseLevel:"Choose a Level", menu:"Menu", hint:"Hint", restart:"Restart",
+    tagline:"Dismantle buildings and vehicles and carry away every bite of food hidden inside!",
+    howto:"1. Food is hidden inside each structure — castles, a lighthouse, ships, a train, an airplane, a rocket, and more, a different shape every level. Dismantle the <b>outer layers first</b> — the food inside can't be reached until then. Your 5-card hand also holds inner and food-color trap cards, so tapping anything will jam you.<br>2. Tap a card and its ants first <b>gather in a waiting slot (3 slots)</b>, then head out. Ants with no piece to carry stay waiting, and <b>if all 3 slots jam, you fail</b>. The “can take now” guide number is shown <b>only in Levels 1–4</b>. Use the <b>×1–×5 buttons</b> below to change the ants' speed.",
+    chooseLevel:"Choose a Structure · 30 Levels", menu:"Menu", hint:"Hint", restart:"Restart",
     soundOn:"Sound On", soundOff:"Sound Off",
     hintTitle:"Show a hint (available on every level)",
-    canvasLabel:"Game screen where ants carry away colored blocks from a picture",
+    canvasLabel:"Game screen where ants dismantle buildings and vehicles to carry away the food inside",
     waitingSlotsLabel:"Waiting slots", handLabel:"Ant cards", waiting:"Waiting",
-    level:"Level {n}", blocksLeft:"{n} blocks left",
-    msgInitial:"Tap an ant card to take the picture apart!",
+    level:"Level {n}", blocksLeft:"{n} pieces left",
+    msgInitial:"Tap an ant card to take the structure apart!",
     startLevel:"Start Level {n}!", continueLevel:"Continue at Level {n}!",
     locked:"Locked", levelLockedAria:"Level {n}: {name}, locked", levelStartAria:"Start Level {n}: {name}",
     phaseGather:"Moving", phasePause:"Ready to go!", phaseDeploy:"Heading out", phaseHeld:"Waiting",
     slotAnts:"{color} · {n} ants", empty:"Empty", cardsLeft:"Cards left: {n}",
     cardAria:"Send {n} {color} ants", antsUnit:" ants",
-    canNowAll:"Can take {n} now<br>All go!",
-    canNowWait:"Can take {n} now<br>{m} to waiting",
-    canNowFull:"Can take {n} now<br>Waiting full",
-    msgStartGuide:"{n} blocks! Start with a card whose “can take now” guide number is large.",
-    msgStartNoGuide:"{n} blocks! From Level 5 on, the guide numbers are hidden. Look at the outer blocks and choose your order. You can still use the Hint button.",
-    msgWaitingFullOverflow:"All waiting slots are full! The extra {n} ants have nowhere to go. Choose a card that can carry blocks right now.",
-    msgWaitingFullDirect:"All waiting slots are full! But these ants can all carry a block, so they head out right away.",
+    canNowAll:"{n} now<br>All go!",
+    canNowWait:"{n} now<br>{m} wait",
+    canNowFull:"{n} now<br>Slots full",
+    msgStartGuide:"{n} pieces! Send outer-layer colors first.",
+    msgStartNoGuide:"{n} pieces! Look at the outer-layer colors and choose your order.",
+    msgWaitingFullOverflow:"All 3 waiting slots are full! You can't send a card until a slot frees up.",
     msgToWaiting:"{n} {color} ants are heading to a waiting slot first!",
     msgGathered:"The {color} ants have gathered in the waiting slot. They'll head out in a moment!",
     go:"Go!", msgGo:"{color} ants, go!",
-    msgHeld:"{n} {color} ants are waiting in the slot because there aren't enough blocks to carry. Clear the outer blocks to open the way!",
-    msgMoveToWaiting:"{n} {color} ants move to a waiting slot and wait. Clear the outer blocks to open the way!",
+    msgHeld:"{n} {color} ants are waiting in the slot because there aren't enough pieces to carry. Clear the outer structure to open the way!",
+    msgMoveToWaiting:"{n} {color} ants move to a waiting slot and wait. Clear the outer structure to open the way!",
     msgWaitingPath:"The waiting slots are full! Waiting for a path to open…",
-    failWaitingFull:"The waiting slots are full!",
+    failWaitingFull:"All 3 waiting slots are jammed!",
     failNoReturn:"The waiting slots are full, so the ants have nowhere to return to!",
     failCannotSend:"The waiting slots are full, so you can't send any more ants!",
     failAllBlocked:"Every path to a block is blocked!",
-    msgClear:"Picture dismantled! The ants are carrying home the last blocks.",
+    msgClear:"Structure dismantled! The ants are carrying home the last pieces of food.",
     endAllClear:"All Levels Conquered!", endClear:"Level Complete!", endFail:"Oops, you're stuck!",
-    endClearText:"You dismantled the Level {n} “{name}” picture — {total} blocks in {sec} seconds!<br>{tail}",
-    endClearTailLast:"Your ant squad carried away every picture. Amazing!",
-    endClearTail:"The next picture is bigger with more colors. Choose your waiting-slot order carefully.",
+    endClearText:"You dismantled the Level {n} “{name}” and carried away {total} pieces, food and all, in {sec} seconds!<br>{tail}",
+    endClearTailLast:"Your ant squad carried away the food from every structure. Amazing!",
+    endClearTail:"The next structure has a different shape. Choose your dismantling order carefully, outer layers first.",
     endFailText:"{reason}<br>{advice}",
-    endFailAdviceGuide:"Send cards whose “can take now” guide number is close to the number of ants first, and when the waiting slots fill up, pick a card that clears outer blocks.",
-    endFailAdviceNoGuide:"Send colors with many exposed outer blocks first, and when the waiting slots fill up, pick a card that clears outer blocks.",
+    endFailAdviceGuide:"Send the outer-layer color whose guide number matches its ant count. Tapping an inner or food-color card with guide number 0 only fills your waiting slots.",
+    endFailAdviceNoGuide:"Send the color of the structure's outer layer first. Tapping inner or food colors early only fills your waiting slots and jams you.",
     nextLevel:"Next Level", playFromStart:"Play Again from Level 1", retryLevel:"Try This Level Again", replay:"Play Again",
-    msgNoCard:"No card can carry a block right now. Send one card to a waiting slot to draw a new card.",
+    msgNoCard:"No card can carry a piece right now. Send one card to a waiting slot to draw a new card.",
     waitBadge:"Slot {n}", waitBadgeAnts:"Slot {n} · {m} ants",
     delivered:"{n} delivered!",
-    msgHint:"Hint: the {color} card! It can carry up to {n} blocks right now."
+    msgHint:"Hint: the {color} card! It can carry up to {n} pieces right now.",
+    speedLabel:"Ant Speed", speedGroup:"Choose ant speed",
+    speedDesc1:"Normal", speedDesc2:"Fast", speedDesc3:"Very Fast", speedDesc5:"Lightning",
+    speedAria:"Ant speed ×{n} ({desc})"
   }
 };
 function curLang(){return progress.lang==="en"?"en":"ko";}
@@ -687,7 +1256,7 @@ function t(key,params){
   return str;
 }
 function colorName(i){return curLang()==="en"?COLOR_NAMES_EN[i]:COLORS[i].name;}
-function levelName(i){return curLang()==="en"?LEVEL_NAMES_EN[i]:LEVELS[i].name;}
+function levelName(i){return curLang()==="en"?LEVELS[i].en:LEVELS[i].name;}
 function renderEnd(){
   var info=state.endInfo;
   $("replayBtn").textContent=t("replay");
@@ -731,6 +1300,7 @@ function applyLanguage(){
   $("levelLabel").textContent=t("level",{n:state.level+1});
   $("levelName").textContent=levelName(state.level);
   updateHintButton();
+  updateSpeedUI();
   updateProgress();
   if(state.lastMessage&&state.lastMessage.key)
     renderMessage();
@@ -741,6 +1311,26 @@ function applyLanguage(){
   renderLevelGrid();
   refreshPlayBtn();
   renderEnd();
+}
+function updateSpeedUI(){
+  $("speedLabel").textContent=t("speedLabel");
+  $("speedBar").setAttribute("aria-label",t("speedLabel"));
+  $("speedBtns").setAttribute("aria-label",t("speedGroup"));
+  var desc=t("speedDesc"+progress.speed);
+  $("speedDesc").textContent=desc;
+  Array.prototype.forEach.call(document.querySelectorAll(".speed-btn"),function(b){
+    var v=parseInt(b.dataset.speed,10);
+    b.classList.toggle("active",v===progress.speed);
+    b.setAttribute("aria-pressed",v===progress.speed?"true":"false");
+    b.setAttribute("aria-label",t("speedAria",{n:v,desc:t("speedDesc"+v)}));
+    b.title=t("speedAria",{n:v,desc:t("speedDesc"+v)});
+  });
+}
+function setSpeed(v){
+  if([1,2,3,5].indexOf(v)<0)v=1;
+  progress.speed=v;
+  saveProgress();
+  updateSpeedUI();
 }
 function setLanguage(lang){
   progress.lang=lang==="en"?"en":"ko";
@@ -891,6 +1481,15 @@ function renderWaiting(){
   }
   $("deckInfo").textContent=t("cardsLeft",{n:state.deck.length+state.hand.length});
 }
+var capMemo={};
+function runCapacityCached(color){
+  var now=performance.now();
+  var memo=capMemo[color];
+  if(memo&&memo.cleared===state.cleared&&now-memo.t<200)return memo.value;
+  var value=runCapacity(state.grid,color);
+  capMemo[color]={value:value,cleared:state.cleared,t:now};
+  return value;
+}
 function canTakeNow(color,excludeEntry){
   var committed=0;
   state.spawnQueue.forEach(function(q){if(q.color===color)committed++;});
@@ -911,7 +1510,7 @@ function canTakeNow(color,excludeEntry){
     var p=k.split(","),ci=+p[0],cj=+p[1];
     if(state.grid[cj]&&state.grid[cj][ci]===color)reserved++;
   });
-  return Math.max(0,exposedCount(state.grid,color)-reserved-committed);
+  return Math.max(0,runCapacityCached(color)-reserved-committed);
 }
 function renderHand(){
   var hand=$("hand");hand.innerHTML="";
@@ -976,13 +1575,13 @@ function startLevel(levelIdx){
   state.level=levelIdx;
   var built=buildGrid(levelIdx);
   state.grid=built.grid;
+  state.detail=built.detail;
+  state.building=built.building;
   state.ghost=built.grid.map(function(r){return r.map(function(c){return c>=0;});});
   state.total=built.total;state.cleared=0;state.delivered=0;
-  var deck=generateDeck(levelIdx,built.grid,built.counts,WAIT_SLOTS);
+  var deck=generateDeck(levelIdx,built);
   state.deck=deck.slice(HAND_SIZE);
   state.hand=deck.slice(0,HAND_SIZE);
-  /* 손패 순서를 섞어 왼쪽 카드만 누르는 패턴 방지 */
-  state.hand.sort(function(){return Math.random()-0.5;});
   state.waiting=[];state.ants=[];state.spawnQueue=[];state.holds=[];
   state.reserved={};state.particles=[];state.floaters=[];
   state.playing=true;state.paused=false;state.finished=false;
@@ -1014,24 +1613,16 @@ function dispatchCard(idx){
   var squad=state.hand[idx];
   if(!squad)return;
   var slot=freeSlot();
-  var can=canTakeNow(squad.color);
-  if(slot<0&&squad.count>can){
+  if(slot<0){
+    /* 대기 칸 3개가 모두 차면 어떤 카드도 보낼 수 없다 */
     SFX.warn();shakeWaitingBar();
-    setMessage("msgWaitingFullOverflow",{n:squad.count-can});
+    setMessage("msgWaitingFullOverflow");
     return;
   }
   takeCard(idx);
-  if(slot<0){
-    /* 대기 칸은 꽉 찼지만 전부 물어 올 수 있는 카드는 바로 출동시켜 길이 막히지 않게 한다 */
-    var sid=state.squadSeq++;
-    for(var i=0;i<squad.count;i++)state.spawnQueue.push({color:squad.color,squadId:sid});
-    SFX.warn();shakeWaitingBar();
-    setMessage("msgWaitingFullDirect");
-  }else{
-    createWaitingEntry(squad.color,squad.count,slot,"gather");
-    SFX.dispatch();
-    setMessage("msgToWaiting",{color:colorName(squad.color),n:squad.count});
-  }
+  createWaitingEntry(squad.color,squad.count,slot,"gather");
+  SFX.dispatch();
+  setMessage("msgToWaiting",{color:colorName(squad.color),n:squad.count});
   renderHand();
 }
 function findTarget(color){
@@ -1046,9 +1637,9 @@ function cellCenter(i,j){
   return {x:view.ox+(i+0.5)*view.cell,y:view.oy+(j+0.5)*view.cell};
 }
 /* ===== 개미 이동 경로: 빈 칸만 밟는 격자 A* 탐색 =====
-   그림 격자 둘레에 여백 칸을 둔 가상 격자에서, 블록이 있는 칸은
+   건물 격자 둘레에 여백 칸을 둔 가상 격자에서, 블록이 있는 칸은
    절대 지나지 않고 구멍에서 목표 블록의 바깥쪽 빈 칸까지 돌아간다.
-   블록 옆 칸에는 작은 벌점을 줘서, 여유가 있으면 그림에서 한 칸
+   블록 옆 칸에는 작은 벌점을 줘서, 여유가 있으면 건물에서 한 칸
    떨어져 옆으로 돌아가고 마지막에만 블록에 붙는다. */
 var PATH_IMIN=-2, PATH_IMAX=GW+1, PATH_JMIN=-2, PATH_JMAX=GH+3;
 function isBlockCell(i,j){
@@ -1498,16 +2089,15 @@ function checkStuck(){
   if(state.waiting.some(function(e){return e.phase!=="held";}))return;
   var waitingCan=state.waiting.some(function(e){return !!findTarget(e.color);});
   if(waitingCan){releaseWaiting();return;}
-  var handCan=state.hand.some(function(card){
-    var can=canTakeNow(card.color);
-    return can>0&&(freeSlot()>=0||card.count<=can);
-  });
+  /* 대기 칸 3개가 모두 막힌 채 길이 열리지 않으면 실패 */
+  if(freeSlot()<0){failLevel("failWaitingFull");return;}
+  var handCan=state.hand.some(function(card){return canTakeNow(card.color)>0;});
   if(handCan)return;
-  if(freeSlot()>=0&&state.hand.length){
+  if(state.hand.length){
     setMessage("msgNoCard");
     return;
   }
-  failLevel(freeSlot()<0?"failCannotSend":"failAllBlocked");
+  failLevel("failAllBlocked");
 }
 
 /* ================= 렌더링 ================= */
@@ -1519,10 +2109,11 @@ function resize(){
   var groundH=Math.max(58,view.h*0.17);
   view.groundY=view.h-groundH;
   var areaH=view.groundY-14;
-  /* 그림 둘레로 개미가 돌아갈 빈 여백을 남긴다 */
-  view.cell=Math.min((view.w-12)/(GW+1.4),areaH/(GH+0.8));
+  /* 구조물(가로 26칸)이 화면에 크게 들어오게 하고, 아래쪽을 땅에 앉힌다.
+     구조물 둘레로는 개미가 돌아갈 빈 여백이 남는다 */
+  view.cell=Math.min((view.w-8)/28,areaH/20.8);
   view.ox=(view.w-view.cell*GW)/2;
-  view.oy=Math.max(view.cell*0.45,(areaH-view.cell*GH)/2);
+  view.oy=view.groundY-20*view.cell-4;
   view.holeX=view.w/2;
   view.holeY=view.h-groundH*0.42;
   if(state.waiting.length)layoutWaitingAnts();
@@ -1542,19 +2133,41 @@ for(var fi=0;fi<46;fi++)flowers.push({x:Math.random(),y:Math.random(),c:fi%COLOR
 
 function drawScene(now,dt){
   var lv=LEVELS[state.level];
+  var struct=state.building?state.building.struct:"";
+  var scene="grass";
+  if(struct==="ship"||struct==="steamship"||struct==="bridge"||struct==="lighthouse")scene="water";
+  else if(struct==="submarine")scene="seaBottom";
+  else if(struct==="train")scene="rail";
+  else if(struct==="car"||struct==="truck")scene="road";
+  else if(struct==="pyramid")scene="sand";
+  var night=(struct==="rocket"||struct==="grandpalace"||struct==="submarine");
   ctx.setTransform(view.dpr,0,0,view.dpr,0,0);
   var sky=ctx.createLinearGradient(0,0,0,view.h);
   sky.addColorStop(0,lv.sky[0]);sky.addColorStop(1,lv.sky[1]);
   ctx.fillStyle=sky;ctx.fillRect(0,0,view.w,view.h);
-  /* 해 */
+  /* 해 또는 달과 별 */
   var sunX=view.w*0.88,sunY=view.h*0.12;
-  var sg=ctx.createRadialGradient(sunX,sunY,4,sunX,sunY,64);
-  sg.addColorStop(0,"rgba(255,240,160,.95)");sg.addColorStop(0.35,"rgba(255,214,64,.75)");sg.addColorStop(1,"rgba(255,214,64,0)");
-  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(sunX,sunY,64,0,7);ctx.fill();
-  ctx.fillStyle="#ffd93b";ctx.beginPath();ctx.arc(sunX,sunY,24,0,7);ctx.fill();
-  /* 구름 */
-  ctx.fillStyle="rgba(255,255,255,.88)";
-  clouds.forEach(function(cl){
+  if(night){
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    for(var sti=0;sti<46;sti++){
+      var stx=((sti*197)%1000)/1000*view.w,sty=((sti*131)%620)/1000*view.h;
+      ctx.globalAlpha=0.35+0.55*Math.abs(Math.sin(now/900+sti));
+      ctx.beginPath();ctx.arc(stx,sty,sti%5===0?2.1:1.2,0,7);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(struct!=="submarine"){
+      ctx.fillStyle="#f6f1d8";ctx.beginPath();ctx.arc(sunX,sunY,21,0,7);ctx.fill();
+      ctx.fillStyle=lv.sky[0];ctx.beginPath();ctx.arc(sunX+9,sunY-5,18,0,7);ctx.fill();
+    }
+  }else{
+    var sg=ctx.createRadialGradient(sunX,sunY,4,sunX,sunY,64);
+    sg.addColorStop(0,"rgba(255,240,160,.95)");sg.addColorStop(0.35,"rgba(255,214,64,.75)");sg.addColorStop(1,"rgba(255,214,64,0)");
+    ctx.fillStyle=sg;ctx.beginPath();ctx.arc(sunX,sunY,64,0,7);ctx.fill();
+    ctx.fillStyle="#ffd93b";ctx.beginPath();ctx.arc(sunX,sunY,24,0,7);ctx.fill();
+  }
+  /* 구름 (잠수함 바닷속에서는 없음) */
+  ctx.fillStyle=night?"rgba(255,255,255,.35)":"rgba(255,255,255,.88)";
+  if(struct!=="submarine")clouds.forEach(function(cl){
     cl.x+=cl.v*dt;if(cl.x>1.25)cl.x=-0.25;
     var cx=cl.x*view.w,cy=cl.y*view.h,s=cl.s*Math.min(1,view.w/640+0.35);
     ctx.beginPath();
@@ -1563,20 +2176,58 @@ function drawScene(now,dt){
     ctx.ellipse(cx+28*s,cy+5*s,30*s,13*s,0,0,7);
     ctx.fill();
   });
-  /* 언덕 + 땅 */
-  ctx.fillStyle=lv.hill;
-  ctx.beginPath();ctx.ellipse(view.w*0.16,view.groundY+26,view.w*0.42,54,0,Math.PI,0);ctx.fill();
-  ctx.beginPath();ctx.ellipse(view.w*0.86,view.groundY+30,view.w*0.44,60,0,Math.PI,0);ctx.fill();
+  /* 땅: 구조물에 맞춰 바다·철길·도로·모래·잔디로 바뀐다 */
+  if(scene==="grass"||scene==="rail"||scene==="road"){
+    ctx.fillStyle=lv.hill;
+    ctx.beginPath();ctx.ellipse(view.w*0.16,view.groundY+26,view.w*0.42,54,0,Math.PI,0);ctx.fill();
+    ctx.beginPath();ctx.ellipse(view.w*0.86,view.groundY+30,view.w*0.44,60,0,Math.PI,0);ctx.fill();
+  }
   var gg=ctx.createLinearGradient(0,view.groundY,0,view.h);
-  gg.addColorStop(0,"#69c24a");gg.addColorStop(0.35,"#8a5a33");gg.addColorStop(1,"#5d3a1e");
+  if(scene==="water"){gg.addColorStop(0,"#3fa8d8");gg.addColorStop(0.4,"#1f7ab8");gg.addColorStop(1,"#14507e");}
+  else if(scene==="seaBottom"){gg.addColorStop(0,"#d8c090");gg.addColorStop(0.4,"#b89868");gg.addColorStop(1,"#7a5c38");}
+  else if(scene==="sand"){gg.addColorStop(0,"#f0d8a0");gg.addColorStop(0.4,"#dfba78");gg.addColorStop(1,"#b8894a");}
+  else if(scene==="road"){gg.addColorStop(0,"#69c24a");gg.addColorStop(0.22,"#5a5f6e");gg.addColorStop(1,"#343845");}
+  else{gg.addColorStop(0,"#69c24a");gg.addColorStop(0.35,"#8a5a33");gg.addColorStop(1,"#5d3a1e");}
   ctx.fillStyle=gg;ctx.fillRect(0,view.groundY,view.w,view.h-view.groundY);
-  ctx.fillStyle="#7ed957";ctx.fillRect(0,view.groundY,view.w,7);
-  flowers.forEach(function(f){
-    var fx=f.x*view.w,fy=view.groundY+3+f.y*10;
-    ctx.fillStyle=COLORS[f.c].main;
-    ctx.beginPath();ctx.arc(fx,fy,2.4,0,7);ctx.fill();
-    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(fx,fy,1,0,7);ctx.fill();
-  });
+  if(scene==="water"){
+    ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=2.2;ctx.lineCap="round";
+    for(var wi=0;wi<3;wi++){
+      ctx.beginPath();
+      for(var wx=0;wx<=view.w;wx+=14){
+        var wy=view.groundY+7+wi*13+Math.sin(wx/34+now/420+wi*1.7)*2.6;
+        if(wx===0)ctx.moveTo(wx,wy);else ctx.lineTo(wx,wy);
+      }
+      ctx.stroke();
+    }
+    /* 개미집이 있는 작은 모래섬 */
+    ctx.fillStyle="#e8cf9a";
+    ctx.beginPath();ctx.ellipse(view.holeX,view.holeY+14,view.w*0.30,26,0,0,7);ctx.fill();
+  }else if(scene==="rail"){
+    ctx.fillStyle="#7ed957";ctx.fillRect(0,view.groundY,view.w,7);
+    ctx.fillStyle="#6e4a2a";
+    for(var ri=0;ri<view.w;ri+=26)ctx.fillRect(ri,view.groundY+9,15,17);
+    ctx.fillStyle="#cfd8dc";ctx.fillRect(0,view.groundY+8,view.w,3.4);
+    ctx.fillStyle="#90a4ae";ctx.fillRect(0,view.groundY+23,view.w,3.4);
+  }else if(scene==="road"){
+    ctx.fillStyle="#7ed957";ctx.fillRect(0,view.groundY,view.w,6);
+    ctx.fillStyle="rgba(255,255,255,.85)";ctx.fillRect(0,view.groundY+9,view.w,2.6);
+    ctx.fillStyle="#ffd93b";
+    for(var di=6;di<view.w;di+=44)ctx.fillRect(di,view.groundY+24,24,4);
+  }else if(scene==="sand"||scene==="seaBottom"){
+    ctx.fillStyle="rgba(255,246,220,.75)";
+    ctx.beginPath();ctx.ellipse(view.w*0.2,view.groundY+16,view.w*0.34,15,0,Math.PI,0);ctx.fill();
+    ctx.beginPath();ctx.ellipse(view.w*0.82,view.groundY+20,view.w*0.36,17,0,Math.PI,0);ctx.fill();
+    ctx.fillStyle="rgba(150,110,60,.55)";
+    flowers.forEach(function(f){ctx.beginPath();ctx.arc(f.x*view.w,view.groundY+8+f.y*16,1.8,0,7);ctx.fill();});
+  }else{
+    ctx.fillStyle="#7ed957";ctx.fillRect(0,view.groundY,view.w,7);
+    flowers.forEach(function(f){
+      var fx=f.x*view.w,fy=view.groundY+3+f.y*10;
+      ctx.fillStyle=COLORS[f.c].main;
+      ctx.beginPath();ctx.arc(fx,fy,2.4,0,7);ctx.fill();
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(fx,fy,1,0,7);ctx.fill();
+    });
+  }
   /* 개미집 구멍 */
   ctx.fillStyle="#c98a55";
   ctx.beginPath();ctx.ellipse(view.holeX,view.holeY+8,58,20,0,0,7);ctx.fill();
@@ -1586,46 +2237,324 @@ function drawScene(now,dt){
   ctx.beginPath();ctx.ellipse(view.holeX,view.holeY+3,24,9,0,0,7);ctx.fill();
 
   drawWaitingPads(now);
+  drawBuildingBackdrop(now);
   if(state.grid)drawBlocks(now);
+  drawChimneySmoke(now);
   state.ants.forEach(function(a){drawAnt(a,now);});
   drawWaitingBadges(now);
   drawParticles(dt);
   drawFloaters(dt);
 }
+function drawBuildingBackdrop(now){
+  var b=state.building;
+  if(!b)return;
+  var cell=view.cell;
+  /* 건물 그림자 */
+  ctx.fillStyle="rgba(40,25,10,.28)";
+  ctx.beginPath();
+  ctx.ellipse(view.ox+(b.bx0+b.bw/2)*cell,view.oy+(b.by0+b.bh)*cell+4,
+    b.bw*cell*0.52,Math.max(7,cell*0.55),0,0,7);
+  ctx.fill();
+  /* 모양별 배경 장식: 등대 빛줄기, 잠수함 물방울, 하늘 탈것의 구름 */
+  if(b.struct==="lighthouse"){
+    var lampX=view.ox+(b.bx0+13)*cell,lampY=view.oy+4.2*cell;
+    var sway=Math.sin(now/1100)*cell*1.1;
+    ctx.fillStyle="rgba(255,236,150,.30)";
+    ctx.beginPath();ctx.moveTo(lampX,lampY);
+    ctx.lineTo(0,lampY-cell*2.2+sway);ctx.lineTo(0,lampY+cell*1.4+sway);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(lampX,lampY);
+    ctx.lineTo(view.w,lampY-cell*1.4-sway);ctx.lineTo(view.w,lampY+cell*2.2-sway);ctx.closePath();ctx.fill();
+  }else if(b.struct==="submarine"){
+    ctx.strokeStyle="rgba(210,240,255,.75)";ctx.lineWidth=1.6;
+    for(var bi=0;bi<16;bi++){
+      var bx=((bi*173)%1000)/1000*view.w;
+      var by=view.h-((now/34+bi*61)%(view.h*0.86));
+      ctx.beginPath();ctx.arc(bx+Math.sin(now/500+bi)*5,by,2.4+(bi%4)*1.3,0,7);ctx.stroke();
+    }
+  }else if(b.struct==="plane"||b.struct==="balloon"||b.struct==="rocket"||b.struct==="ferris"){
+    ctx.fillStyle="rgba(255,255,255,.55)";
+    [[0.10,0.80],[0.90,0.74],[0.16,0.58],[0.86,0.46]].forEach(function(cp){
+      var ccx=cp[0]*view.w,ccy=cp[1]*view.groundY;
+      ctx.beginPath();
+      ctx.ellipse(ccx,ccy,44,14,0,0,7);
+      ctx.ellipse(ccx-28,ccy+5,28,10,0,0,7);
+      ctx.ellipse(ccx+30,ccy+5,30,11,0,0,7);
+      ctx.fill();
+    });
+  }
+  /* 진열 공간 안쪽: 따뜻한 조명과 선반. 음식이 이 안에 들어 있다.
+     피라미드·비행기처럼 모서리가 비는 모양에서는 원래 구조물이 있던
+     칸 안에서만 그려, 배경이 실루엣 밖으로 삐져나오지 않게 한다. */
+  var win=b.window;
+  var x=view.ox+win.x0*cell,y=view.oy+win.y0*cell;
+  var w=(win.x1-win.x0+1)*cell,h=(win.y1-win.y0+1)*cell;
+  ctx.save();
+  ctx.beginPath();
+  for(var wj=win.y0;wj<=win.y1;wj++)for(var wi2=win.x0;wi2<=win.x1;wi2++){
+    if(buildingCell(b.struct,wi2-b.bx0,wj-b.by0))
+      ctx.rect(view.ox+wi2*cell,view.oy+wj*cell,cell,cell);
+  }
+  ctx.clip();
+  var grad=ctx.createLinearGradient(x,y,x,y+h);
+  grad.addColorStop(0,"#5a3418");grad.addColorStop(0.55,"#7a4a22");grad.addColorStop(1,"#4a2a12");
+  ctx.fillStyle=grad;ctx.fillRect(x,y,w,h);
+  var glow=ctx.createRadialGradient(x+w/2,y+h*0.42,4,x+w/2,y+h*0.42,w*0.55);
+  glow.addColorStop(0,"rgba(255,214,130,.55)");glow.addColorStop(1,"rgba(255,214,130,0)");
+  ctx.fillStyle=glow;ctx.fillRect(x,y,w,h);
+  /* 매달린 전등 */
+  ctx.strokeStyle="rgba(255,230,170,.75)";ctx.lineWidth=1.4;
+  for(var li=0;li<3;li++){
+    var lx=x+w*(0.24+li*0.26),ly=y+cell*0.72;
+    ctx.beginPath();ctx.moveTo(lx,y+2);ctx.lineTo(lx,ly);ctx.stroke();
+    ctx.fillStyle="#ffe9a8";
+    ctx.beginPath();ctx.arc(lx,ly+2.5,Math.max(2.4,cell*0.17),0,7);ctx.fill();
+  }
+  /* 선반 */
+  ctx.fillStyle="rgba(46,26,10,.85)";
+  ctx.fillRect(x+cell*0.4,y+h-cell*0.85,w-cell*0.8,Math.max(3,cell*0.22));
+  ctx.fillStyle="rgba(255,220,160,.35)";
+  ctx.fillRect(x+cell*0.4,y+h-cell*0.85,w-cell*0.8,1.6);
+  ctx.strokeStyle="rgba(255,244,214,.55)";ctx.lineWidth=2;
+  ctx.strokeRect(x+1.5,y+1.5,w-3,h-3);
+  ctx.restore();
+}
+function drawChimneySmoke(now){
+  var b=state.building;
+  if(!b||!b.chimney||!state.grid)return;
+  if(state.total&&state.cleared/state.total>0.92)return;
+  var cell=view.cell;
+  var cx=view.ox+(b.chimney.i+0.5)*cell,cy=view.oy+b.chimney.j*cell;
+  for(var k=0;k<5;k++){
+    var phase=((now/1400)+k/5)%1;
+    var px=cx+Math.sin(phase*5+k)*cell*0.35+phase*cell*0.8;
+    var py=cy-phase*cell*2.6;
+    var r=cell*(0.28+phase*0.55);
+    ctx.fillStyle="rgba(255,255,255,"+(0.38*(1-phase)).toFixed(3)+")";
+    ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fill();
+  }
+}
+function drawBlockDetail(det,x,y,cell,i,j){
+  var b=state.building;
+  var dx=b?i-b.bx0:-1,dy=b?j-b.by0:-1;
+  ctx.save();
+  if(det===DET.ROOF){
+    ctx.strokeStyle="rgba(60,30,10,.32)";ctx.lineWidth=Math.max(1,cell*0.07);
+    ctx.beginPath();ctx.arc(x+cell/2,y+cell*0.92,cell*0.34,Math.PI,0);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+cell*0.12,y+cell*0.92);ctx.lineTo(x+cell*0.88,y+cell*0.92);ctx.stroke();
+  }else if(det===DET.BRICK||det===DET.CHIMNEY){
+    ctx.strokeStyle="rgba(50,30,15,.30)";ctx.lineWidth=Math.max(1,cell*0.06);
+    ctx.beginPath();ctx.moveTo(x+1,y+cell/2);ctx.lineTo(x+cell-1,y+cell/2);ctx.stroke();
+    var vx=x+cell*(((i+j)%2)?0.28:0.72);
+    ctx.beginPath();ctx.moveTo(vx,y+1);ctx.lineTo(vx,y+cell/2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+cell-vx+x,y+cell/2);ctx.lineTo(x+cell-vx+x,y+cell-1);ctx.stroke();
+    if(det===DET.CHIMNEY&&(!state.detail[j-1]||state.detail[j-1][i]!==DET.CHIMNEY)){
+      ctx.fillStyle="rgba(40,25,15,.55)";
+      ctx.fillRect(x+cell*0.08,y+1,cell*0.84,Math.max(2,cell*0.16));
+    }
+  }else if(det===DET.SIGN){
+    ctx.strokeStyle="rgba(255,248,225,.85)";ctx.lineWidth=Math.max(1.2,cell*0.09);
+    roundRect(x+cell*0.09,y+cell*0.14,cell*0.82,cell*0.72,cell*0.16);ctx.stroke();
+    if(cell>=11&&b){
+      ctx.fillStyle="rgba(255,248,225,.92)";
+      ctx.font="900 "+Math.floor(cell*0.52)+"px 'Noto Sans KR',sans-serif";
+      ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText(b.glyph,x+cell/2,y+cell/2+1);
+    }
+  }else if(det===DET.AWNING){
+    ctx.fillStyle=i%2?"rgba(255,255,255,.38)":"rgba(60,20,40,.20)";
+    ctx.fillRect(x+cell*0.06,y+cell*0.08,cell*0.88,cell*0.66);
+    ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=Math.max(1.2,cell*0.09);
+    ctx.beginPath();ctx.arc(x+cell/2,y+cell*0.74,cell*0.42,0,Math.PI);ctx.stroke();
+  }else if(det===DET.DOOR){
+    ctx.strokeStyle="rgba(52,30,14,.60)";ctx.lineWidth=Math.max(1.4,cell*0.10);
+    roundRect(x+cell*0.13,y+cell*0.08,cell*0.74,cell*0.88,cell*0.14);ctx.stroke();
+    ctx.strokeStyle="rgba(52,30,14,.32)";ctx.lineWidth=Math.max(1,cell*0.06);
+    roundRect(x+cell*0.28,y+cell*0.24,cell*0.44,cell*0.56,cell*0.10);ctx.stroke();
+    if(dx===13&&dy>=15){
+      ctx.fillStyle="#ffe9a8";
+      ctx.beginPath();ctx.arc(x+cell*0.72,y+cell*0.55,Math.max(2,cell*0.13),0,7);ctx.fill();
+    }
+  }else if(det===DET.WINDOW){
+    var inset=cell*0.17;
+    var pg=ctx.createLinearGradient(x,y,x+cell,y+cell);
+    pg.addColorStop(0,"rgba(190,235,255,.92)");pg.addColorStop(1,"rgba(90,160,220,.88)");
+    ctx.fillStyle=pg;
+    roundRect(x+inset,y+inset,cell-inset*2,cell-inset*2,cell*0.12);ctx.fill();
+    ctx.strokeStyle="rgba(255,250,235,.95)";ctx.lineWidth=Math.max(1.2,cell*0.09);
+    roundRect(x+inset,y+inset,cell-inset*2,cell-inset*2,cell*0.12);ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x+cell/2,y+inset);ctx.lineTo(x+cell/2,y+cell-inset);
+    ctx.moveTo(x+inset,y+cell/2);ctx.lineTo(x+cell-inset,y+cell/2);
+    ctx.stroke();
+  }else if(det===DET.COUNTER){
+    ctx.fillStyle=i%2?"rgba(255,255,255,.30)":"rgba(60,25,10,.22)";
+    ctx.fillRect(x+cell*0.08,y+cell*0.16,cell*0.84,cell*0.76);
+    ctx.fillStyle="rgba(255,244,214,.85)";
+    ctx.fillRect(x+1,y+cell*0.08,cell-2,Math.max(2,cell*0.13));
+  }else if(det===DET.STEP){
+    ctx.strokeStyle="rgba(52,30,14,.45)";ctx.lineWidth=Math.max(1.2,cell*0.09);
+    ctx.beginPath();ctx.moveTo(x+1,y+cell*0.34);ctx.lineTo(x+cell-1,y+cell*0.34);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+1,y+cell*0.68);ctx.lineTo(x+cell-1,y+cell*0.68);ctx.stroke();
+  }else if(det===DET.ARCH){
+    ctx.strokeStyle="rgba(255,248,225,.55)";ctx.lineWidth=Math.max(1.2,cell*0.09);
+    ctx.beginPath();ctx.arc(x+cell/2,y+cell*0.96,cell*0.40,Math.PI,0);ctx.stroke();
+  }else if(det===DET.PORTHOLE){
+    ctx.fillStyle="rgba(255,250,235,.95)";
+    ctx.beginPath();ctx.arc(x+cell/2,y+cell/2,cell*0.36,0,7);ctx.fill();
+    var pg2=ctx.createLinearGradient(x,y,x+cell,y+cell);
+    pg2.addColorStop(0,"rgba(190,235,255,.95)");pg2.addColorStop(1,"rgba(70,150,215,.95)");
+    ctx.fillStyle=pg2;
+    ctx.beginPath();ctx.arc(x+cell/2,y+cell/2,cell*0.27,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    ctx.beginPath();ctx.arc(x+cell*0.40,y+cell*0.38,cell*0.09,0,7);ctx.fill();
+  }else if(det===DET.STRIPE_H){
+    ctx.fillStyle=(Math.floor(dy/2)%2===0)?"rgba(255,255,255,.34)":"rgba(60,20,30,.16)";
+    ctx.fillRect(x,y,cell,cell);
+  }else if(det===DET.STRIPE_V){
+    ctx.fillStyle=(Math.floor(dx/3)%2===0)?"rgba(255,255,255,.30)":"rgba(40,20,60,.14)";
+    ctx.fillRect(x,y,cell,cell);
+  }else if(det===DET.LAMP){
+    var lg=ctx.createRadialGradient(x+cell/2,y+cell/2,1,x+cell/2,y+cell/2,cell*0.62);
+    lg.addColorStop(0,"rgba(255,252,215,.98)");lg.addColorStop(0.55,"rgba(255,226,120,.92)");lg.addColorStop(1,"rgba(255,190,60,.55)");
+    ctx.fillStyle=lg;
+    roundRect(x+cell*0.10,y+cell*0.10,cell*0.80,cell*0.80,cell*0.16);ctx.fill();
+    ctx.strokeStyle="rgba(90,60,20,.55)";ctx.lineWidth=Math.max(1.2,cell*0.08);
+    roundRect(x+cell*0.10,y+cell*0.10,cell*0.80,cell*0.80,cell*0.16);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+cell/2,y+cell*0.10);ctx.lineTo(x+cell/2,y+cell*0.90);ctx.stroke();
+  }else if(det===DET.SAIL){
+    ctx.strokeStyle="rgba(90,60,30,.34)";ctx.lineWidth=Math.max(1,cell*0.07);
+    ctx.beginPath();ctx.moveTo(x+cell*0.08,y+cell*0.92);ctx.lineTo(x+cell*0.92,y+cell*0.08);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+1,y+cell*0.94);ctx.lineTo(x+cell-1,y+cell*0.94);ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.38)";ctx.fillRect(x,y,cell,cell);
+  }else if(det===DET.LEAF){
+    ctx.fillStyle="rgba(20,90,40,.22)";
+    ctx.beginPath();ctx.arc(x+cell*0.32,y+cell*0.62,cell*0.24,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.20)";
+    ctx.beginPath();ctx.arc(x+cell*0.68,y+cell*0.32,cell*0.20,0,7);ctx.fill();
+  }else if(det===DET.PLANK){
+    ctx.strokeStyle="rgba(70,40,15,.34)";ctx.lineWidth=Math.max(1,cell*0.07);
+    ctx.beginPath();ctx.moveTo(x+1,y+cell-1.5);ctx.lineTo(x+cell-1,y+cell-1.5);ctx.stroke();
+    var px2=x+cell*(((i+j)%2)?0.30:0.70);
+    ctx.beginPath();ctx.moveTo(px2,y+1);ctx.lineTo(px2,y+cell-1);ctx.stroke();
+  }else if(det===DET.METAL){
+    ctx.strokeStyle="rgba(30,35,60,.28)";ctx.lineWidth=Math.max(1,cell*0.06);
+    ctx.beginPath();ctx.moveTo(x+1,y+cell-1.5);ctx.lineTo(x+cell-1,y+cell-1.5);ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.55)";
+    ctx.beginPath();ctx.arc(x+cell*0.20,y+cell*0.22,Math.max(1.1,cell*0.07),0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(x+cell*0.80,y+cell*0.22,Math.max(1.1,cell*0.07),0,7);ctx.fill();
+  }else if(det===DET.BLADE||det===DET.WING){
+    ctx.strokeStyle="rgba(40,30,60,.36)";ctx.lineWidth=Math.max(1.2,cell*0.09);
+    ctx.beginPath();ctx.moveTo(x+cell*0.10,y+cell*0.90);ctx.lineTo(x+cell*0.90,y+cell*0.10);ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.40)";
+    ctx.beginPath();ctx.moveTo(x+cell*0.10,y+cell*0.62);ctx.lineTo(x+cell*0.62,y+cell*0.10);ctx.stroke();
+  }else if(det===DET.ROPE){
+    ctx.strokeStyle="rgba(80,50,20,.45)";ctx.lineWidth=Math.max(1.1,cell*0.08);
+    ctx.beginPath();ctx.moveTo(x+cell*0.12,y+cell*0.08);ctx.lineTo(x+cell*0.88,y+cell*0.92);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x+cell*0.88,y+cell*0.08);ctx.lineTo(x+cell*0.12,y+cell*0.92);ctx.stroke();
+  }else if(det===DET.CABIN){
+    ctx.fillStyle="rgba(255,255,255,.30)";ctx.fillRect(x,y,cell,cell*0.34);
+    var cg=ctx.createLinearGradient(x,y,x+cell,y+cell);
+    cg.addColorStop(0,"rgba(200,240,255,.95)");cg.addColorStop(1,"rgba(90,160,220,.92)");
+    ctx.fillStyle=cg;
+    roundRect(x+cell*0.20,y+cell*0.38,cell*0.60,cell*0.46,cell*0.10);ctx.fill();
+    ctx.strokeStyle="rgba(255,250,235,.95)";ctx.lineWidth=Math.max(1.1,cell*0.08);
+    roundRect(x+cell*0.20,y+cell*0.38,cell*0.60,cell*0.46,cell*0.10);ctx.stroke();
+  }else if(det===DET.FLAME){
+    ctx.fillStyle="rgba(255,122,0,.88)";
+    ctx.beginPath();ctx.ellipse(x+cell/2,y+cell*0.52,cell*0.30,cell*0.46,0,0,7);ctx.fill();
+    ctx.fillStyle="rgba(255,214,64,.95)";
+    ctx.beginPath();ctx.ellipse(x+cell/2,y+cell*0.62,cell*0.17,cell*0.30,0,0,7);ctx.fill();
+  }else if(det===DET.SPOT){
+    ctx.fillStyle="rgba(255,252,245,.92)";
+    ctx.beginPath();ctx.arc(x+cell/2,y+cell/2,cell*0.30,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(120,70,40,.35)";ctx.lineWidth=Math.max(1,cell*0.06);
+    ctx.beginPath();ctx.arc(x+cell/2,y+cell/2,cell*0.30,0,7);ctx.stroke();
+  }else if(det===DET.FOOD){
+    ctx.fillStyle="rgba(255,255,255,.34)";
+    ctx.beginPath();
+    ctx.ellipse(x+cell*0.34,y+cell*0.28,cell*0.20,cell*0.11,-0.6,0,7);
+    ctx.fill();
+  }
+  ctx.restore();
+}
 function drawBlocks(now){
-  var cell=view.cell,gap=Math.max(1,cell*0.07);
-  var pulse=0.55+0.45*Math.sin(now/280);
+  var cell=view.cell;
+  var pulse=0.5+0.5*Math.sin(now/300);
   var reach=reachableEmpty(state.grid);
+  var wheels=[];
   for(var j=0;j<GH;j++)for(var i=0;i<GW;i++){
     var x=view.ox+i*cell,y=view.oy+j*cell;
     var c=state.grid[j][i];
+    var det=state.detail?state.detail[j][i]:0;
     if(c<0){
       if(state.ghost[j][i]){
-        ctx.fillStyle="rgba(255,255,255,.20)";
-        roundRect(x+gap,y+gap,cell-gap*2,cell-gap*2,cell*0.24);ctx.fill();
+        ctx.fillStyle="rgba(255,255,255,.10)";
+        roundRect(x+1,y+1,cell-2,cell-2,cell*0.16);ctx.fill();
       }
       continue;
     }
     var col=COLORS[c];
-    var exposed=isExposed(state.grid,reach,i,j);
-    var grad=ctx.createLinearGradient(x,y,x,y+cell);
-    grad.addColorStop(0,col.light);grad.addColorStop(0.45,col.main);grad.addColorStop(1,col.dark);
-    ctx.fillStyle=grad;
-    roundRect(x+gap,y+gap,cell-gap*2,cell-gap*2,cell*0.24);ctx.fill();
-    ctx.fillStyle="rgba(255,255,255,.30)";
-    roundRect(x+gap+1.5,y+gap+1.5,cell-gap*2-3,(cell-gap*2)*0.34,cell*0.18);ctx.fill();
-    if(cell>=13){
-      ctx.fillStyle=c===Y||c===W?"rgba(90,60,0,.45)":"rgba(255,255,255,.55)";
-      ctx.font="900 "+Math.floor(cell*0.52)+"px 'Noto Sans KR',sans-serif";
-      ctx.textAlign="center";ctx.textBaseline="middle";
-      ctx.fillText(col.glyph,x+cell/2,y+cell/2+1);
+    var isFood=det===DET.FOOD;
+    var gap=isFood?Math.max(0.8,cell*0.07):Math.max(0.4,cell*0.025);
+    var radius=isFood?cell*0.27:cell*0.10;
+    function nbColor(ni,nj){
+      return (ni<0||ni>=GW||nj<0||nj>=GH)?-1:state.grid[nj][ni];
     }
-    if(exposed){
-      ctx.strokeStyle="rgba(255,255,255,"+(0.35+0.5*pulse)+")";
-      ctx.lineWidth=1.6;
-      roundRect(x+gap+0.8,y+gap+0.8,cell-gap*2-1.6,cell-gap*2-1.6,cell*0.22);ctx.stroke();
+    /* 같은 색 이웃끼리는 틈을 메워 한 덩어리처럼 보이게 하고,
+       음식 조각만 둥글고 윤기 나게 그린다 */
+    ctx.fillStyle=col.main;
+    roundRect(x+gap,y+gap,cell-gap*2,cell-gap*2,radius);ctx.fill();
+    if(nbColor(i+1,j)===c)ctx.fillRect(x+cell-gap-0.5,y+gap,gap*2+1,cell-gap*2);
+    if(nbColor(i,j+1)===c)ctx.fillRect(x+gap,y+cell-gap-0.5,cell-gap*2,gap*2+1);
+    if(!isFood&&(i+j)%2===0){
+      ctx.fillStyle="rgba(255,255,255,.05)";
+      ctx.fillRect(x+gap,y+gap,cell-gap*2,cell-gap*2);
+    }
+    if(nbColor(i,j-1)!==c){
+      ctx.fillStyle="rgba(255,255,255,.28)";
+      roundRect(x+gap+1,y+gap+1,cell-gap*2-2,Math.max(2,(cell-gap*2)*0.26),radius*0.8);ctx.fill();
+    }
+    if(nbColor(i,j+1)!==c){
+      ctx.fillStyle="rgba(40,20,10,.15)";
+      ctx.fillRect(x+gap+1,y+cell-gap-Math.max(2,cell*0.13),cell-gap*2-2,Math.max(2,cell*0.13));
+    }
+    drawBlockDetail(det,x,y,cell,i,j);
+    if(det===DET.WHEEL)wheels.push([x,y]);
+    /* 실루엣 가장자리를 진하게 그어 모양이 또렷하게 보이게 한다 */
+    ctx.strokeStyle="rgba(35,25,55,.42)";
+    ctx.lineWidth=Math.max(1.4,cell*0.09);ctx.lineCap="round";
+    ctx.beginPath();
+    if(nbColor(i,j-1)<0){ctx.moveTo(x+gap,y+gap+0.8);ctx.lineTo(x+cell-gap,y+gap+0.8);}
+    if(nbColor(i,j+1)<0){ctx.moveTo(x+gap,y+cell-gap-0.8);ctx.lineTo(x+cell-gap,y+cell-gap-0.8);}
+    if(nbColor(i-1,j)<0){ctx.moveTo(x+gap+0.8,y+gap);ctx.lineTo(x+gap+0.8,y+cell-gap);}
+    if(nbColor(i+1,j)<0){ctx.moveTo(x+cell-gap-0.8,y+gap);ctx.lineTo(x+cell-gap-0.8,y+cell-gap);}
+    ctx.stroke();
+    if(isExposed(state.grid,reach,i,j)){
+      ctx.strokeStyle="rgba(255,255,255,"+(0.14+0.20*pulse).toFixed(3)+")";
+      ctx.lineWidth=1.2;
+      roundRect(x+gap+0.7,y+gap+0.7,cell-gap*2-1.4,cell-gap*2-1.4,radius);ctx.stroke();
     }
   }
+  /* 탈것 바퀴는 이웃 조각 위에 둥글게 그린다 */
+  wheels.forEach(function(p){
+    var cx=p[0]+cell/2,cy=p[1]+cell/2;
+    ctx.fillStyle="rgba(28,24,40,.92)";
+    ctx.beginPath();ctx.arc(cx,cy,cell*0.92,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.arc(cx,cy,cell*0.92,0,7);ctx.stroke();
+    ctx.fillStyle="#cfd8dc";
+    ctx.beginPath();ctx.arc(cx,cy,cell*0.34,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(207,216,220,.8)";ctx.lineWidth=Math.max(1.4,cell*0.09);
+    for(var sp=0;sp<3;sp++){
+      var sa=sp*Math.PI/3+0.5;
+      ctx.beginPath();
+      ctx.moveTo(cx-Math.cos(sa)*cell*0.72,cy-Math.sin(sa)*cell*0.72);
+      ctx.lineTo(cx+Math.cos(sa)*cell*0.72,cy+Math.sin(sa)*cell*0.72);
+      ctx.stroke();
+    }
+    ctx.fillStyle="#546e7a";
+    ctx.beginPath();ctx.arc(cx,cy,cell*0.17,0,7);ctx.fill();
+  });
 }
 function drawAntShape(x,y,angle,colorIdx,scale,phase,carrying){
   var c=COLORS[colorIdx];
@@ -1821,10 +2750,12 @@ function loop(now){
   var dt=Math.min(0.05,(now-lastTime)/1000);
   lastTime=now;
   if(state.playing&&!state.paused){
-    processSpawnQueue(dt);
-    processHolds(dt);
-    processStaging(dt);
-    updateAnts(dt);
+    /* 속도 버튼(×1~×5)은 개미 이동·출동·물기 시간을 모두 빠르게 한다 */
+    var gameDt=dt*(progress.speed||1);
+    processSpawnQueue(gameDt);
+    processHolds(gameDt);
+    processStaging(gameDt);
+    updateAnts(gameDt);
     state.checkTimer-=dt;
     /* 주기적으로도 대기 개미 출동 가능 여부를 다시 검사한다 */
     if(state.checkTimer<=0){state.checkTimer=0.12;releaseWaiting();checkStuck();}
@@ -1856,7 +2787,7 @@ function renderLevelGrid(){
   LEVELS.forEach(function(lv,idx){
     var b=document.createElement("button");
     b.type="button";
-    b.style.background=LEVEL_GRADIENTS[idx];
+    b.style.background=LEVEL_GRADIENTS[idx%LEVEL_GRADIENTS.length];
     var stars=progress.stars[idx]||0;
     var locked=idx+1>progress.unlocked;
     b.innerHTML=(idx+1)+"<small>"+(locked?t("locked"):levelName(idx)+(stars?" "+"★".repeat(stars):""))+"</small>";
@@ -1943,6 +2874,12 @@ $("endMenuBtn").addEventListener("click",function(){
 });
 
 /* ================= 시작 ================= */
+Array.prototype.forEach.call(document.querySelectorAll(".speed-btn"),function(b){
+  b.addEventListener("click",function(){
+    ensureAudio();SFX.click();
+    setSpeed(parseInt(b.dataset.speed,10));
+  });
+});
 $("langKoBtn").addEventListener("click",function(){ensureAudio();SFX.click();setLanguage("ko");});
 $("langEnBtn").addEventListener("click",function(){ensureAudio();SFX.click();setLanguage("en");});
 $("soundBtn").textContent=progress.sound?t("soundOn"):t("soundOff");
@@ -1950,10 +2887,12 @@ buildTrail();
 renderLevelGrid();
 refreshPlayBtn();
 resize();
-/* 시작 화면 뒤에 1단계 그림을 미리 깔아 기대감 주기 */
+/* 시작 화면 뒤에 1단계 건물을 미리 깔아 기대감 주기 */
 (function preview(){
   var built=buildGrid(0);
   state.grid=built.grid;
+  state.detail=built.detail;
+  state.building=built.building;
   state.ghost=built.grid.map(function(r){return r.map(function(c){return c>=0;});});
   state.total=built.total;state.cleared=0;
   $("levelLabel").textContent=t("level",{n:1});
