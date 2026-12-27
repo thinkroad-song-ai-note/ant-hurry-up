@@ -1,0 +1,32 @@
+{
+  "background_color": "#241b5e",
+  "description": "Send colorful ants around the picture to carry away matching blocks in this 12-level puzzle game.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "ko",
+  "name": "Ant Hurry Up!",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Ant Hurry Up!",
+  "start_url": "./index.html",
+  "theme_color": "#241b5e"
+}
